@@ -212,6 +212,8 @@ body.minv .ver{display:none}
 .pamt{display:flex;align-items:center;gap:8px;margin:8px 0 4px;font-size:13px;color:var(--ink2)}.pamt input{width:110px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:16px;text-align:right;outline:none}
 .emos{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}.emos button{aspect-ratio:1;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:19px;padding:0}.emos button.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand)}
 .sws{display:flex;flex-wrap:wrap;gap:10px}.sws button{width:32px;height:32px;border-radius:50%}.sws button.on{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--ink)}
+#lock{position:fixed;inset:0;z-index:160;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+#lock .box2{width:100%;max-width:360px;text-align:center}#lock .logo{width:84px;height:84px;margin:0 auto 10px}#lock h1{font-size:22px;margin-bottom:4px}#lock p{color:var(--mut);font-size:13.5px;margin-bottom:18px}#lock .err{color:var(--out);font-size:13px;min-height:18px;margin:8px 0}
 #login{position:fixed;inset:0;z-index:150;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
 #login .box2{width:100%;max-width:360px;text-align:center}
 #login .logo{width:84px;height:84px;margin:0 auto 10px}
@@ -238,7 +240,7 @@ body.minv .ver{display:none}
 <linearGradient id="bL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12a37c"/><stop offset="1" stop-color="#0b7a5c"/></linearGradient>
 <linearGradient id="bR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25577f"/><stop offset="1" stop-color="#17405f"/></linearGradient>
 <symbol id="lg" viewBox="0 0 200 200"><path d="M26 98 L100 36 L174 98" fill="none" stroke="#f0a92a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><rect x="46" y="96" width="46" height="74" rx="11" fill="url(#bL)"/><path d="M57 122 L69 148 L81 122" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="108" y="96" width="46" height="74" rx="11" fill="url(#bR)"/><path d="M138 125 A13 13 0 1 0 138 145" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="124" r="9" fill="#f0a92a"/></symbol></defs></svg>
-<div id="splash" aria-label="Familia Vargas Chávez" style="position:fixed;top:0;right:0;bottom:0;left:0;z-index:200;background:var(--bg,#f4f6f8)"><div class="sp"><svg viewBox="0 0 200 200" role="img" aria-label="Logo: casa con dos pilares V y C iguales"><g class="pL"><rect x="46" y="96" width="46" height="74" rx="11" fill="url(#bL)"/><path d="M57 122 L69 148 L81 122" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g class="pR"><rect x="108" y="96" width="46" height="74" rx="11" fill="url(#bR)"/><path d="M138 125 A13 13 0 1 0 138 145" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g><g class="cn"><circle cx="100" cy="124" r="9" fill="#f0a92a"/></g><g class="rf"><path d="M26 98 L100 36 L174 98" fill="none" stroke="#f0a92a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b>Familia <em>Vargas Chávez</em></b><span>Unidos en amor</span><small class="tap">Toca para entrar</small></div><em class="vtag">v3.0</em></div>
+<div id="splash" aria-label="Familia Vargas Chávez" style="position:fixed;top:0;right:0;bottom:0;left:0;z-index:200;background:var(--bg,#f4f6f8)"><div class="sp"><svg viewBox="0 0 200 200" role="img" aria-label="Logo: casa con dos pilares V y C iguales"><g class="pL"><rect x="46" y="96" width="46" height="74" rx="11" fill="url(#bL)"/><path d="M57 122 L69 148 L81 122" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g class="pR"><rect x="108" y="96" width="46" height="74" rx="11" fill="url(#bR)"/><path d="M138 125 A13 13 0 1 0 138 145" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g><g class="cn"><circle cx="100" cy="124" r="9" fill="#f0a92a"/></g><g class="rf"><path d="M26 98 L100 36 L174 98" fill="none" stroke="#f0a92a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b>Familia <em>Vargas Chávez</em></b><span>Unidos en amor</span><small class="tap">Toca para entrar</small></div><em class="vtag">v3.1</em></div>
 <script>
 (function(){
   var SPLASH_MS=30000; /* duración total de la pantalla de inicio (toca para entrar antes) */
@@ -303,6 +305,9 @@ body.minv .ver{display:none}
 <div class="err" id="l-err"></div><button class="btn full" id="l-btn">Entrar</button>
 <p style="margin-top:14px"><a id="l-mode" style="color:var(--brand);font-weight:600;cursor:pointer">¿Te invitaron? Crea tu cuenta</a></p>
 <p style="margin-top:4px"><a id="l-reset" style="color:var(--mut);cursor:pointer">Olvidé mi contraseña</a></p></form></div>
+<div id="lock" hidden><div class="box2"><svg class="logo" viewBox="0 0 200 200" aria-hidden="true"><use href="#lg"/></svg><h1>Familia Vargas Chávez</h1><p>La app está bloqueada</p>
+<button class="btn full" id="lk-btn">🔒 Desbloquear con Face ID</button><div class="err" id="lk-err"></div>
+<p style="margin-top:10px"><a id="lk-pass" style="color:var(--mut);cursor:pointer">Entrar con contraseña</a></p></div></div>
 <div id="appwrap" style="display:none">
 <div class="shell">
   <div class="top">
@@ -350,7 +355,7 @@ body.minv .ver{display:none}
     <div class="hint" id="mhint"></div>
     </div>
   </section>
-  <div class="ver">v3.0 · Control de finanzas familiares</div>
+  <div class="ver">v3.1 · Control de finanzas familiares</div>
 </div>
 
 <button class="fab" id="fab" data-act="new" aria-label="Nuevo movimiento" hidden>+</button>
@@ -1159,7 +1164,7 @@ function waitLogin(){
   return new Promise(function(res){
     var L=$('#login'),err=$('#l-err');
     firebase.auth().onAuthStateChanged(function(u){
-      if(u){fbUser=u;L.hidden=true;res(u)}
+      if(u){fbUser=u;L.hidden=true;showLock();res(u)}
       else{fbUser=null;L.hidden=false}
     });
     var signup=false;
@@ -1235,9 +1240,34 @@ function famHTML(){
     h+=fam.miembros.map(function(m){return '<div class="kv"><span>'+esc(m)+'</span><button class="btn d sm" data-inv-del="'+esc(m)+'">Quitar</button></div>'}).join('')||'<div class="sub2" style="margin-bottom:6px">Aún no invitaste a nadie.</div>';
     h+='<div class="srow"><input id="inv-em" type="email" inputmode="email" placeholder="correo@ejemplo.com" autocomplete="off" style="flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:16px"><button class="btn sm" data-act="invite">Invitar</button></div>';
   }else h+='<div class="note" style="margin:0">Compartes los datos con tu familia.</div>';
+  h+='<div class="sec">Seguridad</div>'+(lockCfg()?'<div class="note" style="margin:0 0 8px">🔒 La app pide Face ID al abrirla y al volver después de 1 minuto.</div><div class="srow"><button class="btn g full" data-act="lockoff">Quitar Face ID</button></div>':'<div class="srow"><button class="btn g full" data-act="lockon">🔒 Pedir Face ID al abrir la app</button></div>');
   return h;
 }
-document.addEventListener('click',function(e){var t=e.target.closest('[data-inv-del]');if(t)uninvite(t.dataset.invDel);else if(e.target.closest('[data-act="invite"]'))invite()});
+document.addEventListener('click',function(e){var t=e.target.closest('[data-inv-del]');if(t)uninvite(t.dataset.invDel);else if(e.target.closest('[data-act="invite"]'))invite();else if(e.target.closest('[data-act="lockon"]'))lockEnable();else if(e.target.closest('[data-act="lockoff"]'))lockDisable()});
+/* ---------- bloqueo con Face ID (passkey del dispositivo) ---------- */
+var LK='fvc-lock',hidAt=0;
+function lockCfg(){try{return JSON.parse(localStorage.getItem(LK)||'null')}catch(e){return null}}
+function b64u(buf){return btoa(String.fromCharCode.apply(null,new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unb64u(x){x=x.replace(/-/g,'+').replace(/_/g,'/');while(x.length%4)x+='=';var b=atob(x),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function rnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return a}
+async function lockAvail(){try{return !!(window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){return false}}
+async function lockEnable(){
+  if(!fbUser){toast('Inicia sesión primero.');return}
+  if(!await lockAvail()){toast('Este equipo no tiene Face ID o Touch ID disponible.');return}
+  try{
+    var nm=(CONF.names&&CONF.names[(fbUser.email||'').toLowerCase()])||fbUser.email||'Familia';
+    var c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'Familia VC'},user:{id:new TextEncoder().encode(fbUser.uid),name:fbUser.email||'familia',displayName:nm},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},timeout:60000}});
+    localStorage.setItem(LK,JSON.stringify({id:b64u(c.rawId),uid:fbUser.uid}));toast('Face ID activado');openSettings();
+  }catch(e){toast(e&&e.name==='NotAllowedError'?'Cancelado.':'No se pudo activar Face ID.')}
+}
+function lockDisable(){localStorage.removeItem(LK);toast('Face ID desactivado');openSettings()}
+function showLock(){var c=lockCfg();if(!c||!fbUser||c.uid!==fbUser.uid)return;$('#lk-err').textContent='';$('#lock').hidden=false}
+async function unlock(){var c=lockCfg();if(!c){$('#lock').hidden=true;return}
+  try{await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id:unb64u(c.id),transports:['internal']}],userVerification:'required',timeout:60000}});$('#lock').hidden=true}
+  catch(e){$('#lk-err').textContent='No se pudo verificar. Toca el botón para intentar otra vez.'}}
+$('#lk-btn').addEventListener('click',unlock);
+$('#lk-pass').addEventListener('click',function(){localStorage.removeItem(LK);window.appLogout()});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')hidAt=Date.now();else if(hidAt&&Date.now()-hidAt>60000){hidAt=0;showLock()}});
 function noAccess(){openSheet('<h2>Aún no tienes acceso</h2><div class="note" style="margin:0 0 12px">Tu correo <b>'+esc(fbUser&&fbUser.email||'')+'</b> todavía no está invitado. Pide a César que te invite desde Ajustes → Familia y vuelve a abrir la app.</div><div class="srow"><button class="btn full" onclick="location.reload()">Reintentar</button><button class="btn g" onclick="appLogout()">Cerrar sesión</button></div>')}
 window.appLogout=function(){if(window.firebase&&fbApp)firebase.auth().signOut().then(function(){location.reload()})};
 function refreshNames(){
