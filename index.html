@@ -221,6 +221,8 @@ body.minv .ver{display:none}
 #login p{color:var(--mut);font-size:13.5px;margin-bottom:18px}
 #login .field{text-align:left}
 #login .err{color:var(--out);font-size:13px;min-height:18px;margin:4px 0 8px}
+.dayp{display:flex;gap:8px;align-items:center;margin:2px 0 8px}.dayp span{font-size:13px;color:var(--ink2);font-weight:600;white-space:nowrap}.dayp input{flex:1;min-width:0;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:16px;outline:none}.dayp button{padding:9px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.dsum{display:flex;gap:10px;margin-bottom:6px}.dsum>div{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.dsum small{display:block;font-size:11.5px;color:var(--mut)}.dsum b{font-size:16px}
 .ver{text-align:center;color:var(--mut);font-size:11.5px;margin-top:18px}
 @media(min-width:900px){
  body{padding-left:220px}
@@ -240,7 +242,7 @@ body.minv .ver{display:none}
 <linearGradient id="bL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12a37c"/><stop offset="1" stop-color="#0b7a5c"/></linearGradient>
 <linearGradient id="bR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25577f"/><stop offset="1" stop-color="#17405f"/></linearGradient>
 <symbol id="lg" viewBox="0 0 200 200"><path d="M26 98 L100 36 L174 98" fill="none" stroke="#f0a92a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><rect x="46" y="96" width="46" height="74" rx="11" fill="url(#bL)"/><path d="M57 122 L69 148 L81 122" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="108" y="96" width="46" height="74" rx="11" fill="url(#bR)"/><path d="M138 125 A13 13 0 1 0 138 145" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="124" r="9" fill="#f0a92a"/></symbol></defs></svg>
-<div id="splash" aria-label="Familia Vargas Chávez" style="position:fixed;top:0;right:0;bottom:0;left:0;z-index:200;background:var(--bg,#f4f6f8)"><div class="sp"><svg viewBox="0 0 200 200" role="img" aria-label="Logo: casa con dos pilares V y C iguales"><g class="pL"><rect x="46" y="96" width="46" height="74" rx="11" fill="url(#bL)"/><path d="M57 122 L69 148 L81 122" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g class="pR"><rect x="108" y="96" width="46" height="74" rx="11" fill="url(#bR)"/><path d="M138 125 A13 13 0 1 0 138 145" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g><g class="cn"><circle cx="100" cy="124" r="9" fill="#f0a92a"/></g><g class="rf"><path d="M26 98 L100 36 L174 98" fill="none" stroke="#f0a92a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b>Familia <em>Vargas Chávez</em></b><span>Unidos en amor</span><small class="tap">Toca para entrar</small></div><em class="vtag">v3.3</em></div>
+<div id="splash" aria-label="Familia Vargas Chávez" style="position:fixed;top:0;right:0;bottom:0;left:0;z-index:200;background:var(--bg,#f4f6f8)"><div class="sp"><svg viewBox="0 0 200 200" role="img" aria-label="Logo: casa con dos pilares V y C iguales"><g class="pL"><rect x="46" y="96" width="46" height="74" rx="11" fill="url(#bL)"/><path d="M57 122 L69 148 L81 122" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g class="pR"><rect x="108" y="96" width="46" height="74" rx="11" fill="url(#bR)"/><path d="M138 125 A13 13 0 1 0 138 145" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g><g class="cn"><circle cx="100" cy="124" r="9" fill="#f0a92a"/></g><g class="rf"><path d="M26 98 L100 36 L174 98" fill="none" stroke="#f0a92a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b>Familia <em>Vargas Chávez</em></b><span>Unidos en amor</span><small class="tap">Toca para entrar</small></div><em class="vtag">v3.4</em></div>
 <script>
 (function(){
   var SPLASH_MS=30000; /* duración total de la pantalla de inicio (toca para entrar antes) */
@@ -329,6 +331,7 @@ body.minv .ver{display:none}
       <button class="chip" data-filter="ingreso">Ingresos</button>
       <button class="chip" data-filter="egreso">Egresos</button>
     </div>
+    <div class="dayp"><span>📅 Día</span><input type="date" id="dayf" aria-label="Elegir un día"><button type="button" id="dayx" hidden>Ver el mes</button></div>
     <div id="mlist"></div>
   </section>
 
@@ -355,7 +358,7 @@ body.minv .ver{display:none}
     <div class="hint" id="mhint"></div>
     </div>
   </section>
-  <div class="ver">v3.3 · Control de finanzas familiares</div>
+  <div class="ver">v3.4 · Control de finanzas familiares</div>
 </div>
 
 <button class="fab" id="fab" data-act="new" aria-label="Nuevo movimiento" hidden>+</button>
@@ -413,7 +416,7 @@ function toast(t){var e=document.createElement('div');e.className='toast';e.text
 
 /* ---------- estado ---------- */
 var movs=[],cfg={limits:Object.assign({},DEF_LIM)};
-var ym=todayISO().slice(0,7),tab='inicio',filter='todos',query='';
+var ym=todayISO().slice(0,7),tab='inicio',filter='todos',query='',dayF='';
 var db=null,userCap=null,myId=null,names={},loaded=false,autoMonth=true,lastIds='';
 var sampleFn=null,dict=null,tts=null,imgOK=false,aiOK=false;
 var NAMES={a:'César',b:'Gianina'},COLORS={a:'#0b7a5c',b:'#6366f1'};
@@ -470,7 +473,7 @@ function dayBars(l){
 function render(){
   ensureYm();
   $('#mlbl').textContent=ymLabel(ym);
-  $('#month').hidden=(tab==='min'||tab==='ahorro');
+  $('#month').hidden=(tab==='min'||tab==='ahorro'||(tab==='movs'&&!!dayF));
   $('#fab').hidden=!(tab==='movs'||tab==='inicio');
   renderInicio();renderMovs();renderMes();renderAhorro();
 }
@@ -506,14 +509,16 @@ function renderInicio(){
   $('#sec-inicio').innerHTML=html;
 }
 function renderMovs(){
-  var L=inMonth(ym).filter(function(m){return filter==='todos'||m.type===filter});
+  var base=dayF?movs.filter(function(m){return m.date===dayF}):inMonth(ym),pre='';
+  if(dayF){var di=sum(base,'ingreso'),de=sum(base,'egreso');pre='<div class="dsum"><div><small>⬇ Ingresos</small><b class="in">'+fmt(di)+'</b></div><div><small>⬆ Egresos</small><b class="out">'+fmt(de)+'</b></div><div><small>Movimientos</small><b>'+base.length+'</b></div></div>'}
+  var L=base.filter(function(m){return filter==='todos'||m.type===filter});
   if(query){var q=query.toLowerCase();L=L.filter(function(m){return (m.desc+' '+m.cat+' '+m.via).toLowerCase().indexOf(q)>=0})}
   L=sorted(L);
-  if(!L.length){$('#mlist').innerHTML='<div class="card"><div class="empty"><span class="e">🧾</span>No hay movimientos'+(query?' con esa búsqueda':' en este mes')+'.</div></div>';return}
+  if(!L.length){$('#mlist').innerHTML=pre+'<div class="card"><div class="empty"><span class="e">🧾</span>No hay movimientos'+(query?' con esa búsqueda':dayF?' el '+esc(dayLabel(dayF).toLowerCase()):' en este mes')+'.</div></div>';return}
   var out='',cur='',grp=[];
   function flush(){if(!grp.length)return;var net=grp.reduce(function(a,m){return a+(m.type==='ingreso'?m.amount:-m.amount)},0);out+='<div class="day"><span>'+esc(dayLabel(cur))+'</span><span>'+(net>=0?'+':'−')+fmt(Math.abs(net))+'</span></div><div class="card" style="padding:4px 16px">'+grp.map(function(m){return movRow(m,false)}).join('')+'</div>';grp=[]}
   L.forEach(function(m){if(m.date!==cur){flush();cur=m.date}grp.push(m)});flush();
-  $('#mlist').innerHTML=out;
+  $('#mlist').innerHTML=pre+out;
 }
 function presHTML(){
   var L=inMonth(ym),by=byCat(L),tl=0,ts=0,html='';
@@ -1129,14 +1134,18 @@ document.addEventListener('input',function(e){
   var id=e.target.id;
   if(id==='f-amt')form.amount=e.target.value;else if(id==='f-desc')form.desc=e.target.value;else if(id==='f-date')form.date=e.target.value;
   else if(id==='q'){query=e.target.value.trim();renderMovs()}
+  else if(id==='dayf')setDay(e.target.value);
   else if(id==='sf-a')sf.a=e.target.value;else if(id==='sf-b')sf.b=e.target.value;else if(id==='sf-date')sf.date=e.target.value;
   else if(id==='ah-amt')ahForm.amount=e.target.value;else if(id==='ah-desc')ahForm.desc=e.target.value;
   else if(id==='mt-name')metaForm.name=e.target.value;else if(id==='mt-target')metaForm.target=e.target.value;
   else if(id==='cat-n')catForm.n=e.target.value;else if(id==='cat-lim')catForm.lim=e.target.value;
   else if(id==='cat-i'){var cv=e.target.value.trim();if(cv){catForm.i=cv;catPrev();document.querySelectorAll('.emos button').forEach(function(b){b.classList.remove('on')})}}
 });
+function setDay(v){dayF=/^\d{4}-\d{2}-\d{2}$/.test(v||'')?v:'';var i=$('#dayf');if(i&&i.value!==dayF)i.value=dayF;$('#dayx').hidden=!dayF;render()}
+$('#dayx').addEventListener('click',function(){var d=dayF;setDay('');if(d){var k=keyOf(d);if(k)ym=k;render()}});
 document.addEventListener('change',function(e){
   var id=e.target.id;
+  if(id==='dayf'){setDay(e.target.value);return}
   if(e.target.dataset&&e.target.dataset.sal){var v=parseFloat(String(e.target.value).replace(',','.'));var pt2={};pt2[e.target.dataset.sal==='a'?'salA':'salB']=v>0?Math.round(v*100)/100:null;saveMonth(ym,pt2).catch(permErr);return}
   if(id==='proj-amt'){var pv=parseFloat(String(e.target.value).replace(',','.'));projAmt=pv>=0?r2(pv):null;e.target.blur();renderAhorro();return}
   if(id==='f-cat'){if(e.target.value==='__new')openCat(form.type,null,'mov');else form.cat=e.target.value}else if(id==='f-via')form.via=e.target.value;
