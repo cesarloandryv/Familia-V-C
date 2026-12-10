@@ -240,7 +240,7 @@ body.minv .ver{display:none}
 <linearGradient id="bL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12a37c"/><stop offset="1" stop-color="#0b7a5c"/></linearGradient>
 <linearGradient id="bR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25577f"/><stop offset="1" stop-color="#17405f"/></linearGradient>
 <symbol id="lg" viewBox="0 0 200 200"><path d="M26 98 L100 36 L174 98" fill="none" stroke="#f0a92a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><rect x="46" y="96" width="46" height="74" rx="11" fill="url(#bL)"/><path d="M57 122 L69 148 L81 122" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="108" y="96" width="46" height="74" rx="11" fill="url(#bR)"/><path d="M138 125 A13 13 0 1 0 138 145" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="124" r="9" fill="#f0a92a"/></symbol></defs></svg>
-<div id="splash" aria-label="Familia Vargas Chávez" style="position:fixed;top:0;right:0;bottom:0;left:0;z-index:200;background:var(--bg,#f4f6f8)"><div class="sp"><svg viewBox="0 0 200 200" role="img" aria-label="Logo: casa con dos pilares V y C iguales"><g class="pL"><rect x="46" y="96" width="46" height="74" rx="11" fill="url(#bL)"/><path d="M57 122 L69 148 L81 122" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g class="pR"><rect x="108" y="96" width="46" height="74" rx="11" fill="url(#bR)"/><path d="M138 125 A13 13 0 1 0 138 145" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g><g class="cn"><circle cx="100" cy="124" r="9" fill="#f0a92a"/></g><g class="rf"><path d="M26 98 L100 36 L174 98" fill="none" stroke="#f0a92a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b>Familia <em>Vargas Chávez</em></b><span>Unidos en amor</span><small class="tap">Toca para entrar</small></div><em class="vtag">v3.1</em></div>
+<div id="splash" aria-label="Familia Vargas Chávez" style="position:fixed;top:0;right:0;bottom:0;left:0;z-index:200;background:var(--bg,#f4f6f8)"><div class="sp"><svg viewBox="0 0 200 200" role="img" aria-label="Logo: casa con dos pilares V y C iguales"><g class="pL"><rect x="46" y="96" width="46" height="74" rx="11" fill="url(#bL)"/><path d="M57 122 L69 148 L81 122" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g class="pR"><rect x="108" y="96" width="46" height="74" rx="11" fill="url(#bR)"/><path d="M138 125 A13 13 0 1 0 138 145" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g><g class="cn"><circle cx="100" cy="124" r="9" fill="#f0a92a"/></g><g class="rf"><path d="M26 98 L100 36 L174 98" fill="none" stroke="#f0a92a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b>Familia <em>Vargas Chávez</em></b><span>Unidos en amor</span><small class="tap">Toca para entrar</small></div><em class="vtag">v3.2</em></div>
 <script>
 (function(){
   var SPLASH_MS=30000; /* duración total de la pantalla de inicio (toca para entrar antes) */
@@ -355,7 +355,7 @@ body.minv .ver{display:none}
     <div class="hint" id="mhint"></div>
     </div>
   </section>
-  <div class="ver">v3.1 · Control de finanzas familiares</div>
+  <div class="ver">v3.2 · Control de finanzas familiares</div>
 </div>
 
 <button class="fab" id="fab" data-act="new" aria-label="Nuevo movimiento" hidden>+</button>
@@ -484,7 +484,7 @@ function renderInicio(){
   if(!movs.length){
     $('#sec-inicio').innerHTML='<div class="card hero"><small>Saldo del mes</small><div class="big">'+fmt(0)+'</div><div class="insight">Aún no hay movimientos registrados.</div></div>'+
     '<div class="card"><div class="empty"><span class="e">👋</span><b style="color:var(--ink)">Empecemos a ordenar las finanzas</b><br>Registra tu primer movimiento hablando con Minerva, o carga datos de ejemplo para ver cómo se ve la app completa.</div>'+
-    '<div class="srow"><button class="btn" data-tab="min">Hablar con Minerva</button><button class="btn g" data-act="demo">Ver ejemplo</button></div></div>';
+    '<div class="srow"><button class="btn" data-tab="min">Hablar con Minerva</button>'+(canDemo()?'<button class="btn g" data-act="demo">Ver ejemplo</button>':'')+'</div></div>';
     return;
   }
   var pk=ymAdd(ym,-1),prevE=pk===ym?0:sum(inMonth(pk),'egreso'),isNow=isCur(ym),ins='';
@@ -910,7 +910,7 @@ async function delCat(){
 function openSettings(){
   var n=movs.filter(function(m){return m.src==='demo'}).length;
   openSheet('<h2>Ajustes</h2><div class="st '+(db?'':'off')+'">'+(db?'Guardado en la nube y compartido con tu familia':'Modo prueba: los datos no se guardan al cerrar')+'</div>'+
-  '<div class="sec">Datos</div><div class="srow" style="flex-direction:column"><button class="btn g" data-act="demo">Cargar datos de ejemplo</button>'+(n?'<button class="btn d" data-act="undemo">Borrar los '+n+' datos de ejemplo</button>':'')+'<button class="btn g" data-act="csv">Copiar movimientos (CSV)</button><button class="btn g" data-act="splash">Ver animación de inicio</button></div>'+
+  '<div class="sec">Datos</div><div class="srow" style="flex-direction:column"><button class="btn g" data-act="demo"'+(canDemo()?'':' hidden')+'>Cargar datos de ejemplo</button>'+(n&&canDemo()?'<button class="btn d" data-act="undemo">Borrar los '+n+' datos de ejemplo</button>':'')+'<button class="btn g" data-act="csv">Copiar movimientos (CSV)</button><button class="btn g" data-act="splash">Ver animación de inicio</button></div>'+
   '<div class="sec">Categorías</div><div class="srow"><button class="btn g full" data-act="cats">Editar o agregar categorías</button></div>'+
   '<div class="sec">Acuerdo familiar</div><div class="note">1) Cada uno aporta lo mismo: el sueldo neto de quien gana menos ese mes.<br>2) Del fondo se pagan todos los gastos de la familia.<br>3) Lo que sobra: 50% a la alcancía de ahorro y 25% para cada uno.<br>4) El mes empieza al registrar los sueldos; el siguiente sueldo cierra el mes y abre otro.</div>'+
   famHTML()+(fbUser?'<div class="sec">Cuenta</div><div class="note" style="margin:0 0 8px">Sesión iniciada como <b>'+esc(fbUser.email||'')+'</b></div><div class="srow"><button class="btn g full" onclick="appLogout()">Cerrar sesión</button></div>':'')+
@@ -1108,8 +1108,8 @@ document.addEventListener('click',function(e){
   else if(a==='projreset'){projAmt=null;renderAhorro()}
   else if(a==='sueldos')openSueldos();
   else if(a==='sfsave')saveSueldos();
-  else if(a==='demo')seedDemo();
-  else if(a==='undemo')unDemo();
+  else if(a==='demo'){if(canDemo())seedDemo()}
+  else if(a==='undemo'){if(canDemo())unDemo()}
   else if(a==='csv')copyCsv();
   else if(a==='cats')openCats();
   else if(a==='catt')openCats(t.dataset.v);
@@ -1246,6 +1246,7 @@ function famHTML(){
 document.addEventListener('click',function(e){var t=e.target.closest('[data-inv-del]');if(t)uninvite(t.dataset.invDel);else if(e.target.closest('[data-act="invite"]'))invite();else if(e.target.closest('[data-act="lockon"]'))lockEnable();else if(e.target.closest('[data-act="lockoff"]'))lockDisable()});
 /* ---------- bloqueo con Face ID (passkey del dispositivo) ---------- */
 var LK='fvc-lock',hidAt=0;
+function canDemo(){return !fbUser||isOwner()} /* datos de ejemplo: solo el dueño o el modo prueba */
 function lockCfg(){try{return JSON.parse(localStorage.getItem(LK)||'null')}catch(e){return null}}
 function b64u(buf){return btoa(String.fromCharCode.apply(null,new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function unb64u(x){x=x.replace(/-/g,'+').replace(/_/g,'/');while(x.length%4)x+='=';var b=atob(x),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
