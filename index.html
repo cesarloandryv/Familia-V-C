@@ -242,7 +242,7 @@ body.minv .ver{display:none}
 <linearGradient id="bL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12a37c"/><stop offset="1" stop-color="#0b7a5c"/></linearGradient>
 <linearGradient id="bR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25577f"/><stop offset="1" stop-color="#17405f"/></linearGradient>
 <symbol id="lg" viewBox="0 0 200 200"><path d="M26 98 L100 36 L174 98" fill="none" stroke="#f0a92a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><rect x="46" y="96" width="46" height="74" rx="11" fill="url(#bL)"/><path d="M57 122 L69 148 L81 122" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="108" y="96" width="46" height="74" rx="11" fill="url(#bR)"/><path d="M138 125 A13 13 0 1 0 138 145" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="124" r="9" fill="#f0a92a"/></symbol></defs></svg>
-<div id="splash" aria-label="Familia Vargas Chávez" style="position:fixed;top:0;right:0;bottom:0;left:0;z-index:200;background:var(--bg,#f4f6f8)"><div class="sp"><svg viewBox="0 0 200 200" role="img" aria-label="Logo: casa con dos pilares V y C iguales"><g class="pL"><rect x="46" y="96" width="46" height="74" rx="11" fill="url(#bL)"/><path d="M57 122 L69 148 L81 122" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g class="pR"><rect x="108" y="96" width="46" height="74" rx="11" fill="url(#bR)"/><path d="M138 125 A13 13 0 1 0 138 145" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g><g class="cn"><circle cx="100" cy="124" r="9" fill="#f0a92a"/></g><g class="rf"><path d="M26 98 L100 36 L174 98" fill="none" stroke="#f0a92a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b>Familia <em>Vargas Chávez</em></b><span>Unidos en amor</span><small class="tap">Toca para entrar</small></div><em class="vtag">v3.4</em></div>
+<div id="splash" aria-label="Familia Vargas Chávez" style="position:fixed;top:0;right:0;bottom:0;left:0;z-index:200;background:var(--bg,#f4f6f8)"><div class="sp"><svg viewBox="0 0 200 200" role="img" aria-label="Logo: casa con dos pilares V y C iguales"><g class="pL"><rect x="46" y="96" width="46" height="74" rx="11" fill="url(#bL)"/><path d="M57 122 L69 148 L81 122" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g class="pR"><rect x="108" y="96" width="46" height="74" rx="11" fill="url(#bR)"/><path d="M138 125 A13 13 0 1 0 138 145" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g><g class="cn"><circle cx="100" cy="124" r="9" fill="#f0a92a"/></g><g class="rf"><path d="M26 98 L100 36 L174 98" fill="none" stroke="#f0a92a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b>Familia <em>Vargas Chávez</em></b><span>Unidos en amor</span><small class="tap">Toca para entrar</small></div><em class="vtag">v4.0</em></div>
 <script>
 (function(){
   var SPLASH_MS=30000; /* duración total de la pantalla de inicio (toca para entrar antes) */
@@ -358,7 +358,7 @@ body.minv .ver{display:none}
     <div class="hint" id="mhint"></div>
     </div>
   </section>
-  <div class="ver">v3.4 · Control de finanzas familiares</div>
+  <div class="ver">v4.0 · Control de finanzas familiares</div>
 </div>
 
 <button class="fab" id="fab" data-act="new" aria-label="Nuevo movimiento" hidden>+</button>
@@ -375,9 +375,9 @@ body.minv .ver{display:none}
 <script>
 /* ---------- datos base ---------- */
 var DEF_CATS=[{n:'Vivienda',i:'🏠',c:'#6366f1'},{n:'Alimentación',i:'🛒',c:'#f59e0b'},{n:'Servicios',i:'💡',c:'#06b6d4'},{n:'Transporte',i:'🚗',c:'#64748b'},{n:'Educación',i:'🎓',c:'#8b5cf6'},{n:'Salud',i:'💊',c:'#ef4444'},{n:'Deudas',i:'💳',c:'#be123c'},{n:'Ocio',i:'🎉',c:'#ec4899'},{n:'Otros',i:'📦',c:'#94a3b8'}];
-var DEF_ICATS=[{n:'Aporte familiar',i:'🤝',c:'#0b7a5c'},{n:'Otros ingresos',i:'💰',c:'#14b8a6'}];
+var DEF_ICATS=[{n:'Sueldo',i:'💼',c:'#0b7a5c'},{n:'Otros ingresos',i:'💰',c:'#14b8a6'}];
 var CATS=DEF_CATS.map(function(c){return Object.assign({},c)}),ICATS=DEF_ICATS.map(function(c){return Object.assign({},c)});
-var LOCKED={'Aporte familiar':'la usa el acuerdo familiar para registrar los aportes.','Otros':'recibe los gastos sin categoría.','Otros ingresos':'recibe los ingresos sin categoría.'};
+var LOCKED={'Sueldo':'la usa la app para iniciar y cortar los meses.','Otros':'recibe los gastos sin categoría.','Otros ingresos':'recibe los ingresos sin categoría.'};
 var PAL=['#6366f1','#f59e0b','#06b6d4','#64748b','#8b5cf6','#ef4444','#be123c','#ec4899','#0b7a5c','#14b8a6','#84cc16','#94a3b8'];
 var EMOJIS=['🏠','🛒','🍽️','💡','🚗','⛽','🎓','💊','💳','🎉','👕','👶','🐶','🎁','✈️','💇','🏋️','📱','🛠️','🧾','💼','💰','📈','📦'];
 var VIAS=['Interbank','Efectivo','Yape/Plin'];
@@ -393,7 +393,7 @@ var spoken=function(n){return Number(n).toFixed(2).replace(/\.00$/,'').replace('
 function isoOf(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
 function todayISO(){return isoOf(new Date())}
 function isCyc(k){return !!k&&k.length===10}
-function cycKeys(){return Object.keys(months).filter(function(k){return k.length===10&&months[k]&&(months[k].salA||months[k].salB)}).sort()}
+function cycKeys(){return Object.keys(months).filter(function(k){return k.length===10&&months[k]&&(months[k].start||months[k].salA||months[k].salB)}).sort()}
 function cycNext(k){var ks=cycKeys(),i=ks.indexOf(k);return i>=0&&i<ks.length-1?ks[i+1]:null}
 function curCyc(){var t=todayISO(),ks=cycKeys(),c=ks.filter(function(k){return k<=t});return c.length?c[c.length-1]:(ks[0]||null)}
 function isCur(k){return isCyc(k)?k===curCyc():k===todayISO().slice(0,7)}
@@ -415,7 +415,7 @@ function tint(c){return c+'22'}
 function toast(t){var e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove()},3200)}
 
 /* ---------- estado ---------- */
-var movs=[],cfg={limits:Object.assign({},DEF_LIM)};
+var movs=[],cfg={limits:Object.assign({},DEF_LIM),fijos:[]};
 var ym=todayISO().slice(0,7),tab='inicio',filter='todos',query='',dayF='';
 var db=null,userCap=null,myId=null,names={},loaded=false,autoMonth=true,lastIds='';
 var sampleFn=null,dict=null,tts=null,imgOK=false,aiOK=false;
@@ -425,8 +425,9 @@ var months={},ahorro=[],metas=[],pendKey=null,projM=12,projAmt=null;
 /* ---------- cálculos ---------- */
 function inMonth(m){
   if(!isCyc(m))return movs.filter(function(x){return x.date&&x.date.slice(0,7)===m});
-  var ks=cycKeys(),i=ks.indexOf(m),nx=i>=0?ks[i+1]:null,first=i===0;
-  return movs.filter(function(x){return x.date&&(first||x.date>=m)&&(!nx||x.date<nx)})}
+  var ks=cycKeys();if(ks.indexOf(m)<0)return [];
+  return movs.filter(function(x){return x.date&&perOf(x,ks)===m})}
+function perOf(x,ks){ks=ks||cycKeys();if(x.per&&ks.indexOf(x.per)>=0)return x.per;if(ks.length&&x.type==='ingreso'&&x.cat==='Sueldo'&&x.date>ks[ks.length-1])return null;/* sueldo esperando abrir mes */var c=ks.filter(function(k){return k<=x.date});return c.length?c[c.length-1]:null}
 function egrRange(lo,hi){return r2(movs.filter(function(x){return x.type==='egreso'&&x.date&&(!lo||x.date>=lo)&&(!hi||x.date<hi)}).reduce(function(s,x){return s+x.amount},0))}
 function ensureYm(){var ks=cycKeys();
   if(ks.length){if(ks.indexOf(ym)>=0){if(pendKey===ym)pendKey=null;return}if(ym===pendKey)return;ym=curCyc()}
@@ -436,19 +437,32 @@ function byCat(l){var o={};l.forEach(function(x){if(x.type==='egreso')o[x.cat]=(
 function byName(m){return m.by&&names[m.by]?names[m.by]:''}
 function sorted(l){return l.slice().sort(function(a,b){return b.date.localeCompare(a.date)||(b.ts||0)-(a.ts||0)})}
 
-/* ---------- acuerdo familiar ---------- */
+/* ---------- acuerdo familiar (global: todos los ingresos del mes) ---------- */
 function r2(n){return Math.round(n*100)/100}
 function mdoc(m){return months[m]||{}}
-function plan(m){var d=mdoc(m),a=+d.salA||0,b=+d.salB||0,ok=a>0&&b>0,ap=ok?Math.min(a,b):0;return {ok:ok,a:a,b:b,aporte:ap,fondo:ap*2,low:a<=b?'a':'b',high:a<=b?'b':'a',extra:Math.abs(a-b),equal:a===b}}
-function famExp(m){return r2(inMonth(m).filter(function(x){return x.type==='egreso'}).reduce(function(s,x){return s+x.amount},0))}
+function lastKey(){var ks=cycKeys();return ks.length?ks[ks.length-1]:null}
+function plan(m){var ok=isCyc(m)&&cycKeys().indexOf(m)>=0,L=ok?inMonth(m):[],ing=r2(sum(L,'ingreso')),egr=r2(sum(L,'egreso'));
+  var sal=r2(sum(L.filter(function(x){return x.cat==='Sueldo'}),'ingreso'));
+  return {ok:ok,ing:ing,egr:egr,sal:sal,otros:r2(ing-sal),sobra:r2(ing-egr),fondo:ing}}
+function famExp(m){return plan(m).egr}
 function reparto(sobra){var s=Math.max(0,sobra),ah=Math.round(s*50)/100,per=Math.round((s-ah)*50)/100;return {sobra:r2(sobra),ahorro:ah,per:per}}
 function saldoAh(){return r2(ahorro.reduce(function(s,x){return s+(x.tipo==='retiro'?-x.amount:x.amount)},0))}
 function kv(a,b){return '<div class="kv"><span>'+a+'</span><b>'+b+'</b></div>'}
+/* pagos fijos */
+function fpOf(m){var fp=mdoc(m).fp||{},o={};Object.keys(fp).forEach(function(k){if(movs.some(function(x){return x.id===fp[k]}))o[k]=fp[k]});return o}
+function fijosPend(m){var fp=fpOf(m);return (cfg.fijos||[]).filter(function(f){return !fp[f.id]&&(!f.desde||!mdoc(m).start||f.desde<=(cycNext(m)||'9999'))})}
+function trState(m){var d=mdoc(m),r=reparto(plan(m).sobra),pend=fijosPend(m).length,need=r.sobra>0?['tAh','tA','tB'].filter(function(k){return !d[k]}).length:0;return {r:r,pend:pend,need:need,done:!pend&&!need}}
+function pendBanner(){
+  var h='',w=waitSueldo(),lk=lastKey();
+  if(w&&lk)h+='<div class="alert w" data-act="gocierre" data-k="'+lk+'" style="cursor:pointer">💼<span><b>Sueldo del '+esc(dshort(w.date))+' esperando:</b> '+(fijosPend(lk).length?'salden los pagos fijos para iniciar el mes nuevo.':'ya pueden cerrar el mes e iniciar el nuevo.')+' Toca para verlo.</span></div>';cycKeys().forEach(function(k){var d=mdoc(k);if(!d.closed)return;var t=trState(k);if(t.done)return;
+    h+='<div class="alert w" data-act="gocierre" data-k="'+k+'" style="cursor:pointer">🔔<span><b>Cierre '+esc(ymLabel(k))+':</b> '+(t.pend?'faltan '+t.pend+' pago'+(t.pend>1?'s':'')+' fijo'+(t.pend>1?'s':'')+(t.need?' y ':''):'')+(t.need?t.need+' transferencia'+(t.need>1?'s':'')+' por hacer':'')+'. Toca para verlo.</span></div>'});
+  return h;
+}
 function fondoCard(){
-  var p=plan(ym),lab=ymLabel(ym);
-  if(!p.ok)return '<div class="card"><h3>Fondo familiar</h3><div class="note" style="margin:0">Aún no empezó el mes. Al registrar los sueldos empieza el mes y la app calcula cuánto aporta cada uno.</div><div class="srow"><button class="btn full" data-act="sueldos">Registrar sueldos</button></div></div>';
-  var g=famExp(ym),pc=p.fondo?g/p.fondo:0,left=p.fondo-g;
-  return '<div class="card"><h3>Fondo familiar <a data-tab="mes">Ver mes</a></h3><div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:8px"><span style="font-size:26px;font-weight:800;letter-spacing:-.6px;color:'+(left>=0?'var(--ink)':'var(--out)')+'">'+fmt0(left)+'</span><span style="color:var(--mut);font-size:13px">disponible de '+fmt0(p.fondo)+'</span></div><div class="bar"><i class="'+(pc>=1?'o':pc>=.8?'w':'')+'" style="width:'+Math.min(100,pc*100)+'%"></i></div><div class="sub2" style="margin-top:6px">Cada uno aporta '+fmt0(p.aporte)+' · gastado '+fmt0(g)+'</div></div>';
+  var p=plan(ym);
+  if(!p.ok)return '<div class="card"><h3>Mes familiar</h3><div class="note" style="margin:0">El mes empieza con el primer sueldo que registren. Cada sueldo nuevo puede cerrar el mes y abrir el siguiente.</div><div class="srow"><button class="btn full" data-act="sueldo">💼 Registrar sueldo</button></div></div>';
+  var pc=p.ing?p.egr/p.ing:0,left=p.sobra;
+  return '<div class="card"><h3>Disponible del mes <a data-tab="mes">Ver mes</a></h3><div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:8px"><span style="font-size:26px;font-weight:800;letter-spacing:-.6px;color:'+(left>=0?'var(--ink)':'var(--out)')+'">'+fmt0(left)+'</span><span style="color:var(--mut);font-size:13px">de '+fmt0(p.ing)+' de ingresos</span></div><div class="bar"><i class="'+(pc>=1?'o':pc>=.8?'w':'')+'" style="width:'+Math.min(100,pc*100)+'%"></i></div><div class="sub2" style="margin-top:6px">Gastado '+fmt0(p.egr)+(fijosPend(ym).length?' · '+fijosPend(ym).length+' pagos fijos pendientes':'')+'</div></div>';
 }
 
 /* ---------- gráficos ---------- */
@@ -494,7 +508,7 @@ function renderInicio(){
   if(prevE>0&&egr>0){var pc=Math.round(Math.abs(egr-prevE)/prevE*100);ins=isNow?'Llevas el '+Math.round(egr/prevE*100)+'% de lo que gastaste el periodo anterior.':(egr<=prevE?'Gastaste '+pc+'% menos que el periodo anterior. 👏':'Gastaste '+pc+'% más que el periodo anterior.')}
   else if(!L.length)ins='Sin movimientos en este periodo.';
   html+='<div class="card hero"><small>Saldo del mes</small><div class="big">'+fmt(bal)+'</div><div class="pills"><div class="pill"><small>⬇ Ingresos</small><b>'+fmt(ing)+'</b></div><div class="pill"><small>⬆ Egresos</small><b>'+fmt(egr)+'</b></div></div>'+(ins?'<div class="insight">'+ins+'</div>':'')+'</div>';
-  html+=fondoCard();
+  html+=pendBanner()+fondoCard();
   var by=byCat(L),rows=CATS.map(function(c){return {n:c.n,c:c.c,i:c.i,v:by[c.n]||0}}).filter(function(x){return x.v>0}).sort(function(a,b){return b.v-a.v});
   /* alertas */
   var al='',na=0;rows.slice().sort(function(a,b){return b.v/(cfg.limits[b.n]||1e9)-a.v/(cfg.limits[a.n]||1e9)}).forEach(function(x){if(na>=3)return;var lim=cfg.limits[x.n];if(!lim)return;var p=x.v/lim;if(p>=1){na++;al+='<div class="alert o">'+x.i+'<span><b>'+esc(x.n)+'</b> superó su límite: '+fmt0(x.v)+' de '+fmt0(lim)+'</span></div>'}else if(p>=.8){na++;al+='<div class="alert w">'+x.i+'<span><b>'+esc(x.n)+'</b> va en '+Math.round(p*100)+'% de su límite.</span></div>'}});
@@ -532,57 +546,50 @@ function presHTML(){
 
 
 function chk(k,label,amount,on){return '<button class="chk" data-act="tick" data-k="'+k+'"><span class="box '+(on?'on':'')+'">'+(on?'✓':'')+'</span><span style="flex:1">'+label+'</span><b>'+fmt(amount)+'</b></button>'}
+function fijosCard(m){
+  var fp=fpOf(m),F=cfg.fijos||[],h='<div class="card"><h3>Pagos fijos <a data-act="fijonew">+ Nuevo</a></h3>';
+  if(!F.length)return h+'<div class="empty" style="padding:8px">Aún no hay pagos fijos. Crea los que pagan cada mes: alquiler, luz, internet, cuotas…</div></div>';
+  var pend=F.filter(function(f){return !fp[f.id]}),paid=F.filter(function(f){return fp[f.id]});
+  if(pend.length)h+=pend.map(function(f){var ci=catInfo(f.cat,'egreso');return '<div class="prow"><div class="ic" style="width:36px;height:36px;font-size:16px;background:'+tint(ci.c)+'" data-act="fijoedit" data-k="'+esc(f.id)+'">'+ci.i+'</div><div style="flex:1;min-width:0" data-act="fijoedit" data-k="'+esc(f.id)+'"><b>'+esc(f.n)+'</b><div class="sub2">'+esc(f.cat)+(f.dia?' · día '+f.dia:'')+'</div></div><b style="margin-right:8px">'+fmt0(f.amount)+'</b><button class="btn sm" data-act="fijopay" data-k="'+esc(f.id)+'" data-m="'+m+'">Pagar</button></div>'}).join('');
+  else h+='<div class="ok" style="margin:0 0 6px">✓ Todos los pagos fijos de este mes están hechos</div>';
+  if(paid.length)h+='<div class="sub2" style="margin-top:8px">Pagados este mes: '+paid.map(function(f){var mv=movs.find(function(x){return x.id===fp[f.id]});return esc(f.n)+' '+fmt0(mv?mv.amount:f.amount)+' <a data-act="fijoundo" data-k="'+esc(f.id)+'" data-m="'+m+'" style="color:var(--brand);cursor:pointer">deshacer</a>'}).join(' · ')+'</div>';
+  return h+'<div class="note">Al pagarlo se registra como gasto y desaparece de la lista hasta el mes siguiente.</div></div>';
+}
+function chk(k,label,amount,on,dis){return '<button class="chk" data-act="tick" data-k="'+k+'"'+(dis?' disabled style="opacity:.45;pointer-events:none"':'')+'><span class="box '+(on?'on':'')+'">'+(on?'✓':'')+'</span><span style="flex:1">'+label+'</span><b>'+fmt(amount)+'</b></button>'}
 function renderMes(){
-  var ae=document.activeElement;if(ae&&ae.classList&&ae.classList.contains('sal')&&$('#sec-mes').contains(ae))return;
-  if(!isCyc(ym)){
-    $('#sec-mes').innerHTML='<div class="card"><h3>Inicia tu primer mes</h3><div class="note" style="margin:0 0 10px">El mes empieza cuando registran los sueldos. Cada vez que registren el siguiente sueldo, el mes anterior se cierra solo (con su reparto 50% ahorro, 25% y 25%) y empieza uno nuevo.</div><div class="srow"><button class="btn full" data-act="sueldos">Registrar sueldos e iniciar mes</button></div></div><div class="sec">Presupuesto por categoría</div>'+presHTML();return}
-  var p=plan(ym),d=mdoc(ym),lab=ymLabel(ym),c=d.closed,h='',now=isCur(ym);
-  h+='<div class="card"><h3>Sueldos de este mes <span class="tag">netos</span></h3>';
-  ['a','b'].forEach(function(k){var v=k==='a'?p.a:p.b;
-    h+='<div class="prow"><div class="av" style="background:'+COLORS[k]+'">'+NAMES[k].charAt(0)+'</div><div style="flex:1"><b>'+NAMES[k]+'</b>'+(p.ok&&!p.equal&&p.low===k?'<div class="sub2">Referencia del mes</div>':'')+'</div><input class="sal" data-sal="'+k+'" inputmode="decimal" placeholder="S/ 0" value="'+(v||'')+'"'+(c?' disabled':'')+'></div>'});
-  h+='<div class="note">'+(p.ok?(p.equal?'Ganan lo mismo este mes: cada uno aporta <b>'+fmt(p.aporte)+'</b>.':'<b>'+NAMES[p.low]+'</b> gana menos este mes, así que cada uno aporta <b>'+fmt(p.aporte)+'</b>. Del sueldo de '+NAMES[p.high]+' quedan fuera del fondo '+fmt(p.extra)+'.'):'Escribe el sueldo neto de cada uno. El que gana menos fija cuánto aporta el otro.')+'</div>'+(now&&!c?'<div class="srow"><button class="btn g full" data-act="sueldos">Registrar nuevo sueldo · cortar mes</button></div>':'')+'</div>';
-  if(p.ok){
-    h+='<div class="card"><h3>Aportes al fondo familiar</h3>';
-    ['a','b'].forEach(function(k){var dep=k==='a'?d.depA:d.depB;
-      h+='<div class="prow"><div class="av" style="background:'+COLORS[k]+'">'+NAMES[k].charAt(0)+'</div><div style="flex:1"><b>'+NAMES[k]+'</b><div class="sub2">'+fmt(p.aporte)+'</div></div>'+(dep?'<span class="tag">✓ Registrado</span><button class="btn g sm" style="margin-left:6px" data-act="undep" data-k="'+k+'"'+(c?' disabled':'')+'>Deshacer</button>':'<button class="btn sm" data-act="dep" data-k="'+k+'">Registrar aporte</button>')+'</div>'});
-    h+='<div class="note">Al registrarlo, se anota como ingreso en Movimientos.</div></div>';
-    var g=famExp(ym),sobra=r2(p.fondo-g);
-    h+='<div class="card"><h3>Fondo del mes</h3>'+kv('Fondo (2 aportes)',fmt(p.fondo))+kv('Gastos familiares','−'+fmt(g))+kv(sobra>=0?'Sobrante':'Faltante','<span class="'+(sobra>=0?'in':'out')+'">'+fmt(Math.abs(sobra))+'</span>')+'</div>';
-    /* cierre */
-    var r=c?{sobra:c.sobra,ahorro:c.ahorro,per:c.per}:reparto(sobra);
-    h+='<div class="card"><h3>Cierre de '+esc(lab)+(c?'<span class="tag">Cerrado</span>':'')+'</h3>';
-    if(r.sobra>0){
-      h+='<div class="sub2">Reparto del sobrante: 50% ahorro familiar y 25% para cada uno.</div><div class="split"><i style="width:50%;background:var(--brand2)"></i><i style="width:25%;background:'+COLORS.a+'"></i><i style="width:25%;background:'+COLORS.b+'"></i></div>';
-      if(c){
-        h+=chk('tAh','Depositar en la alcancía de ahorro',r.ahorro,d.tAh)+chk('tA','Devolver a '+NAMES.a,r.per,d.tA)+chk('tB','Devolver a '+NAMES.b,r.per,d.tB);
-        if(famExp(ym)!==c.gastos)h+='<div class="alert w" style="margin-top:10px">⚠️<span>Hay movimientos nuevos después del cierre (gastos al cierre: '+fmt(c.gastos)+', ahora: '+fmt(famExp(ym))+'). Reabre el mes para recalcular.</span></div>';
-        h+='<div class="srow"><button class="btn g full" data-act="reopen">Reabrir mes</button></div>';
-      }else{
-        h+=kv('🐷 Ahorro familiar (50%)',fmt(r.ahorro))+kv('💚 '+NAMES.a+' (25%)',fmt(r.per))+kv('💜 '+NAMES.b+' (25%)',fmt(r.per));
-        h+='<div class="srow"><button class="btn g full" data-act="closeask">Cerrar ahora</button></div>'+(now?'<div class="note">Este mes se cierra solo cuando registren el siguiente sueldo.</div>':'');
-      }
-    }else if(r.sobra<0){
-      h+='<div class="alert o">⚠️<span>Los gastos superaron el fondo por <b>'+fmt(-r.sobra)+'</b>. No hay sobrante para repartir.</span></div>';
-      if(c){
-        h+=(c.covId?'<div class="ok">✓ Cubierto con la alcancía</div>':'<div class="srow"><button class="btn full" data-act="cover">Cubrir con la alcancía ('+fmt(Math.min(-r.sobra,saldoAh()))+')</button></div><div class="note">Si prefieren que cada uno aporte un extra, anótenlo como aporte en Movimientos.</div>');
-        h+='<div class="srow"><button class="btn g full" data-act="reopen">Reabrir mes</button></div>';
-      }else h+='<div class="srow"><button class="btn g full" data-act="closeask">Cerrar ahora sin reparto</button></div>';
-    }else{
-      h+='<div class="note" style="margin:0">Sin sobrante este mes: el fondo alcanzó justo para los gastos.</div>'+(c?'<div class="srow"><button class="btn g full" data-act="reopen">Reabrir mes</button></div>':'<div class="srow"><button class="btn g full" data-act="closeask">Cerrar ahora</button></div>');
-    }
-    h+='</div>';
-  }
+  var ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#sec-mes')&&ae.tagName==='INPUT')return;
+  if(!isCyc(ym)||!plan(ym).ok){
+    $('#sec-mes').innerHTML='<div class="card"><h3>Inicia tu primer mes</h3><div class="note" style="margin:0 0 10px">El mes empieza con el <b>primer sueldo</b> que registren. Desde ahí cuentan <b>todos los ingresos</b> y todos los gastos. Al registrar el siguiente sueldo se cierra el mes: después de los pagos fijos, lo que sobra se reparte 50% ahorro, 25% César y 25% Gianina.</div><div class="srow"><button class="btn full" data-act="sueldo">💼 Registrar sueldo e iniciar mes</button></div></div>'+fijosCard(ym)+'<div class="sec">Presupuesto por categoría</div>'+presHTML();return}
+  var p=plan(ym),d=mdoc(ym),lab=ymLabel(ym),c=d.closed,h='',now=ym===lastKey(),t=trState(ym),r=t.r;
+  h+='<div class="card"><h3>Resumen del mes'+(c?'<span class="tag">Cerrado</span>':'<span class="tag">En curso</span>')+'</h3>'+
+    kv('💼 Sueldos',fmt(p.sal))+kv('💰 Otros ingresos',fmt(p.otros))+kv('<b>Ingresos totales</b>','<span class="in">'+fmt(p.ing)+'</span>')+kv('Gastos','<span class="out">−'+fmt(p.egr)+'</span>')+
+    kv(p.sobra>=0?'Sobrante':'Faltante','<span class="'+(p.sobra>=0?'in':'out')+'">'+fmt(Math.abs(p.sobra))+'</span>')+
+    (now?'<div class="srow"><button class="btn g full" data-act="sueldo">💼 Registrar sueldo</button></div><div class="note">Cuando registren el sueldo que abre el mes siguiente, la app les pregunta si corta este mes.</div>':'')+'</div>';
+  var w=now&&waitSueldo();
+  if(w){var pn=fijosPend(ym).length;h+='<div class="card" style="border-color:var(--brand)"><h3>💼 Sueldo del '+esc(dshort(w.date))+' listo para abrir el mes nuevo</h3>'+(pn?'<div class="alert w" style="margin:0">🔒<span>Falta'+(pn>1?'n ':' ')+pn+' pago'+(pn>1?'s':'')+' fijo'+(pn>1?'s':'')+'. Cuando estén todos pagados podrán cerrar este mes e iniciar el nuevo.</span></div>':'<div class="srow"><button class="btn full" data-act="cutnow">Cerrar este mes e iniciar el nuevo</button></div>')+'</div>'}
+  h+=fijosCard(ym);
+  /* cierre */
+  h+='<div class="card"><h3>'+(c?'Cierre y transferencias':'Reparto estimado')+'</h3>';
+  if(r.sobra>0){
+    h+='<div class="sub2">Sobrante '+fmt(r.sobra)+': 50% ahorro familiar y 25% para cada uno.</div><div class="split"><i style="width:50%;background:var(--brand2)"></i><i style="width:25%;background:'+COLORS.a+'"></i><i style="width:25%;background:'+COLORS.b+'"></i></div>';
+    if(c){
+      if(t.pend)h+='<div class="alert w">⏳<span>Primero completen los <b>'+t.pend+' pago'+(t.pend>1?'s':'')+' fijo'+(t.pend>1?'s':'')+'</b> de este mes. Después se activan las transferencias.</span></div>';
+      h+=chk('tAh','🐷 Transferir a la alcancía de ahorro',r.ahorro,d.tAh,t.pend)+chk('tA','💚 Transferir a '+NAMES.a,r.per,d.tA,t.pend)+chk('tB','💜 Transferir a '+NAMES.b,r.per,d.tB,t.pend);
+      var ah=d.ahId&&ahorro.find(function(x){return x.id===d.ahId});
+      if(d.tAh&&ah&&r2(ah.amount)!==r.ahorro)h+='<div class="alert w" style="margin-top:10px">⚠️<span>Cambiaron los movimientos de este mes: el depósito fue '+fmt(ah.amount)+' y ahora corresponde '+fmt(r.ahorro)+'. <a data-act="ahfix" style="font-weight:700;text-decoration:underline;cursor:pointer">Actualizar</a></span></div>';
+      if(t.done)h+='<div class="ok">✓ Cierre completo. Este mes quedó en cero.</div>';
+    }else h+=kv('🐷 Ahorro familiar (50%)',fmt(r.ahorro))+kv('💚 '+NAMES.a+' (25%)',fmt(r.per))+kv('💜 '+NAMES.b+' (25%)',fmt(r.per))+'<div class="note">Es un estimado con lo registrado hasta hoy. Al cerrar el mes, la app les recordará hacer estas transferencias.</div>';
+  }else if(r.sobra<0){
+    h+='<div class="alert o">⚠️<span>Los gastos superaron los ingresos por <b>'+fmt(-r.sobra)+'</b>. No hay sobrante para repartir.</span></div>';
+    if(c)h+=(d.covId?'<div class="ok">✓ Cubierto con la alcancía</div>':'<div class="srow"><button class="btn full" data-act="cover">Cubrir con la alcancía ('+fmt(Math.min(-r.sobra,saldoAh()))+')</button></div>');
+  }else h+='<div class="note" style="margin:0">Sin sobrante por ahora.</div>';
+  h+='</div>';
   h+='<div class="sec">Presupuesto por categoría</div>'+presHTML();
   $('#sec-mes').innerHTML=h;
 }
 function statRows(){
-  return cycKeys().map(function(k){
-    var p=plan(k),c=mdoc(k).closed,first=cycKeys()[0]===k,g,fondo,ah,sob;
-    if(c){g=c.gastos;fondo=c.fondo;sob=c.sobra;ah=c.ahorro}
-    else if(p.ok){g=egrRange(first?'':k,cycNext(k)||null);fondo=p.fondo;sob=r2(fondo-g);ah=reparto(sob).ahorro}
-    else return null;
-    return {k:k,closed:!!c,fondo:fondo,gastos:g,sobra:sob,ahorro:ah,pct:fondo?ah/fondo:0}
-  }).filter(Boolean)
+  return cycKeys().map(function(k){var p=plan(k),c=!!mdoc(k).closed,ah=reparto(p.sobra).ahorro;
+    return {k:k,closed:c,fondo:p.ing,gastos:p.egr,sobra:p.sobra,ahorro:ah,pct:p.ing?ah/p.ing:0}})
 }
 function mAdd(ym,n){var a=ym.split('-'),d=new Date(+a[0],+a[1]-1+n,1);return d.getFullYear()+'-'+p2(d.getMonth()+1)}
 function mShort(ym){var a=ym.split('-');return new Date(+a[0],+a[1]-1,1).toLocaleDateString('es-PE',{month:'short',year:'2-digit'})}
@@ -617,13 +624,13 @@ function ahorroStats(){
   var best=closed.length?closed.reduce(function(a,r){return r.ahorro>a.ahorro?r:a},closed[0]):null;
   var pcts=rows.filter(function(r){return r.fondo>0&&r.closed}),pc=pcts.length?pcts.reduce(function(a,r){return a+r.pct},0)/pcts.length:0;
   /* tarjetas resumen */
-  h+='<div class="kpis"><div><small>Ahorrado en total</small><b>'+fmt0(saldo)+'</b></div><div><small>Promedio por mes</small><b>'+(avg?fmt0(avg):'—')+'</b></div><div><small>Mejor mes</small><b>'+(best?fmt0(best.ahorro):'—')+'</b></div><div><small>Del fondo que se ahorra</small><b>'+(pcts.length?Math.round(pc*100)+'%':'—')+'</b></div></div>';
+  h+='<div class="kpis"><div><small>Ahorrado en total</small><b>'+fmt0(saldo)+'</b></div><div><small>Promedio por mes</small><b>'+(avg?fmt0(avg):'—')+'</b></div><div><small>Mejor mes</small><b>'+(best?fmt0(best.ahorro):'—')+'</b></div><div><small>De los ingresos que se ahorra</small><b>'+(pcts.length?Math.round(pc*100)+'%':'—')+'</b></div></div>';
   /* tabla mes a mes */
   h+='<div class="card"><h3>Estadísticas mes a mes</h3>';
   if(!rows.length)h+='<div class="empty" style="padding:10px">Cuando registren los sueldos y empiece el primer mes, aquí verán cómo va cada uno.</div>';
   else{
     var tf=0,tg=0,ta=0,nc=0;
-    h+='<table class="tbl"><thead><tr><th>Mes</th><th>Fondo</th><th>Gastos</th><th>Ahorro</th><th>%</th></tr></thead><tbody>';
+    h+='<table class="tbl"><thead><tr><th>Mes</th><th>Ingresos</th><th>Gastos</th><th>Ahorro</th><th>%</th></tr></thead><tbody>';
     rows.slice().reverse().forEach(function(r){
       h+='<tr'+(r.closed?'':' class="est"')+'><td>'+esc(dshort(r.k))+(r.closed?'':' ⏳')+'</td><td>'+fmt0(r.fondo)+'</td><td>'+fmt0(r.gastos)+'</td><td><b class="'+(r.sobra<0?'out':'in')+'">'+(r.sobra<0?'−':'')+fmt0(r.sobra<0?-r.sobra:r.ahorro)+'</b></td><td>'+Math.round(r.pct*100)+'%</td></tr>';
       if(r.closed){tf+=r.fondo;tg+=r.gastos;ta+=r.ahorro;nc++}
@@ -689,7 +696,7 @@ async function delMov(id){
   movs=movs.filter(function(x){return x.id!==id});render();
 }
 async function saveCfg(){
-  if(db){await db.doc('config/main').set({limits:cfg.limits,cats:CATS,icats:ICATS})}
+  if(db){await db.doc('config/main').set({limits:cfg.limits,cats:CATS,icats:ICATS,fijos:cfg.fijos||[]})}
   render();
 }
 async function saveLimits(){return saveCfg()}
@@ -710,82 +717,84 @@ async function putMeta(o,id){
   if(i>=0)metas[i]=x;else metas.push(x);render();return nid;
 }
 async function delMeta(id){if(db){await db.collection('metas').doc(id).delete();return}metas=metas.filter(function(x){return x.id!==id});render()}
-async function regAporte(k){
-  var p=plan(ym);if(!p.ok)return;
-  var date=isCur(ym)?todayISO():(isCyc(ym)?ym:ym+'-01');
+async function tickT(k){
+  var m=ym,d=mdoc(m),t=trState(m),on=!d[k],pt={};if(t.pend){toast('Primero completen los pagos fijos.');return}
+  pt[k]=on;
   try{
-    var id=await putMov(newObj({date:date,desc:'Aporte de '+NAMES[k],amount:p.aporte,type:'ingreso',cat:'Aporte familiar',via:'Interbank'},'aporte'));
-    await saveMonth(ym,k==='a'?{depA:id}:{depB:id});toast('Aporte de '+NAMES[k]+' registrado');
-  }catch(e){permErr(e)}
-}
-async function quitarAporte(k){
-  var d=mdoc(ym),id=k==='a'?d.depA:d.depB;
-  try{if(id)await delMov(id);await saveMonth(ym,k==='a'?{depA:null}:{depB:null});toast('Aporte deshecho')}catch(e){permErr(e)}
-}
-function askCierre(){
-  var p=plan(ym),g=famExp(ym),r=reparto(p.fondo-g),lab=ymLabel(ym);
-  openSheet('<h2>¿Cerrar '+esc(lab)+'?</h2><div class="note" style="margin:0 0 12px">Se guarda el reparto con los gastos de ahora. Si después se registran más gastos de este mes, tendrán que reabrir el cierre.</div>'+
-  kv('Fondo',fmt(p.fondo))+kv('Gastos','−'+fmt(g))+(r.sobra>0?kv('🐷 Alcancía (50%)',fmt(r.ahorro))+kv('💚 '+NAMES.a,fmt(r.per))+kv('💜 '+NAMES.b,fmt(r.per)):kv('Sobrante','S/ 0.00'))+
-  '<div class="srow"><button class="btn full" data-act="closeok">Sí, cerrar mes</button><button class="btn g" data-act="close">Cancelar</button></div>');
-}
-async function doCierre(){
-  var p=plan(ym);if(!p.ok){toast('Faltan los sueldos del mes.');return}
-  var g=famExp(ym),r=reparto(p.fondo-g),c={at:todayISO(),aporte:p.aporte,fondo:p.fondo,gastos:g,sobra:r.sobra,ahorro:r.ahorro,per:r.per};
-  try{
-    if(r.ahorro>0)c.ahId=await putAh({date:todayISO(),amount:r.ahorro,tipo:'deposito',desc:'Cierre '+ymLabel(ym),ym:ym,src:'cierre',ts:Date.now()});
-    await saveMonth(ym,{closed:c,tAh:false,tA:false,tB:false});closeSheet();toast('Mes cerrado');
-  }catch(e){permErr(e)}
-}
-async function reabrir(){
-  var c=mdoc(ym).closed;if(!c)return;
-  try{await delAh(c.ahId);await delAh(c.covId);await saveMonth(ym,{closed:null,tAh:false,tA:false,tB:false});toast('Mes reabierto')}catch(e){permErr(e)}
-}
-async function cubrir(){
-  var d=mdoc(ym),c=d.closed;if(!c||c.sobra>=0)return;
-  var monto=r2(Math.min(-c.sobra,saldoAh()));if(!(monto>0)){toast('La alcancía no tiene saldo para cubrirlo.');return}
-  try{var id=await putAh({date:todayISO(),amount:monto,tipo:'retiro',desc:'Cubrir faltante de '+ymLabel(ym),ym:ym,src:'cierre',ts:Date.now()});
-    await saveMonth(ym,{closed:Object.assign({},c,{covId:id})});toast('Faltante cubierto con la alcancía')}catch(e){permErr(e)}
-}
-var sf=null;
-function openSueldos(){
-  var ks=cycKeys(),last=ks.length?ks[ks.length-1]:null,pl=last?plan(last):null,lc=last?mdoc(last).closed:null;
-  sf={a:'',b:'',date:todayISO(),last:last};
-  var warn='';
-  if(last&&!lc&&pl&&pl.ok){var r=reparto(pl.fondo-egrRange(ks.length===1?'':last,todayISO()));warn='<div class="note" style="margin-top:0">Al guardar, el mes actual (<b>'+esc(ymLabel(last).toLowerCase())+'</b>) se cierra solo'+(r.sobra>0?': sobrante '+fmt(r.sobra)+' → alcancía '+fmt(r.ahorro)+' y '+fmt(r.per)+' para cada uno.':(r.sobra<0?' con un faltante de '+fmt(-r.sobra)+'.':' sin sobrante.'))+'</div>'}
-  else if(last&&lc)warn='<div class="note" style="margin-top:0">El mes anterior ya estaba cerrado.</div>';
-  else if(last)warn='<div class="note" style="margin-top:0">El mes anterior no tenía sueldos completos, así que no se calcula cierre.</div>';
-  openSheet('<h2>'+(last?'Nuevo sueldo · corte de mes':'Iniciar el mes')+'</h2>'+
-  '<div class="note" style="margin:0 0 10px">Registrar los sueldos '+(last?'corta el mes anterior y empieza uno nuevo':'es lo que empieza el primer mes')+'. Sueldos <b>netos</b>.</div>'+warn+
-  '<div class="two"><div class="field"><label>Sueldo de '+NAMES.a+'</label><input id="sf-a" inputmode="decimal" placeholder="S/ 0" autocomplete="off"></div><div class="field"><label>Sueldo de '+NAMES.b+'</label><input id="sf-b" inputmode="decimal" placeholder="S/ 0" autocomplete="off"></div></div>'+
-  '<div class="field"><label>Fecha en que empieza el mes</label><input type="date" id="sf-date" value="'+esc(sf.date)+'"></div>'+
-  '<div class="srow"><button class="btn full" data-act="sfsave">'+(last?'Cortar mes y empezar':'Iniciar mes')+'</button><button class="btn g" data-act="close">Cancelar</button></div>');
-}
-async function saveSueldos(){
-  var a=parseFloat(String(sf.a).replace(',','.')),b=parseFloat(String(sf.b).replace(',','.')),d=sf.date,last=sf.last;
-  if(!(a>0)||!(b>0)){toast('Escribe el sueldo de los dos.');return}
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){toast('Revisa la fecha.');return}
-  if(d>addDays(todayISO(),7)){toast('La fecha es muy lejana.');return}
-  a=r2(a);b=r2(b);
-  try{
-    if(last&&d<last){toast('La fecha debe ser posterior al inicio del mes actual ('+dshort(last,true)+').');return}
-    if(last&&d===last){await saveMonth(last,{salA:a,salB:b});closeSheet();toast('Sueldos actualizados');return}
-    var res=null;
-    if(last){
-      var ks=cycKeys(),pl=plan(last),dl=mdoc(last);
-      if(!dl.closed&&pl.ok){
-        var g=egrRange(ks.length===1?'':last,d),r=reparto(pl.fondo-g),c={at:d,auto:true,aporte:pl.aporte,fondo:pl.fondo,gastos:g,sobra:r.sobra,ahorro:r.ahorro,per:r.per};
-        if(r.ahorro>0)c.ahId=await putAh({date:d,amount:r.ahorro,tipo:'deposito',desc:'Cierre '+dshort(last)+' – '+dshort(addDays(d,-1)),ym:last,src:'cierre',ts:Date.now()});
-        await saveMonth(last,{closed:c,tAh:false,tA:false,tB:false});res=c;
-      }
+    if(k==='tAh'){
+      if(on&&t.r.ahorro>0)pt.ahId=await putAh({date:todayISO(),amount:t.r.ahorro,tipo:'deposito',desc:'Ahorro de '+ymLabel(m),ym:m,src:'cierre',ts:Date.now()});
+      if(!on&&d.ahId){await delAh(d.ahId);pt.ahId=null}
     }
-    pendKey=d;
-    await saveMonth(d,{salA:a,salB:b,start:d});
-    ym=d;closeSheet();render();
-    if(res&&res.sobra>0){
-      openSheet('<h2>Mes cerrado y nuevo mes iniciado</h2><div class="note" style="margin:0 0 10px">Se cerró el mes anterior con este reparto:</div>'+kv('🐷 Alcancía (50%)',fmt(res.ahorro))+kv('💚 '+NAMES.a+' (25%)',fmt(res.per))+kv('💜 '+NAMES.b+' (25%)',fmt(res.per))+'<div class="note">Marca las transferencias en la pestaña <b>Mes</b>, tocando ‹ para ver el mes anterior.</div><div class="srow"><button class="btn full" data-act="close">Entendido</button></div>');
-    }else toast(last?(res?'Mes cerrado y nuevo mes iniciado':'Nuevo mes iniciado'):'Mes iniciado');
+    await saveMonth(m,pt);if(on)toast(k==='tAh'?'Depósito a la alcancía registrado':'Transferencia marcada');
   }catch(e){permErr(e)}
 }
+async function ahFix(){var m=ym,d=mdoc(m),r=trState(m).r,ah=d.ahId&&ahorro.find(function(x){return x.id===d.ahId});if(!ah)return;
+  try{await putAh(Object.assign({},ah,{amount:r.ahorro,ts:Date.now()}),ah.id);toast('Depósito actualizado')}catch(e){permErr(e)}}
+async function cubrir(){
+  var m=ym,d=mdoc(m),sob=plan(m).sobra;if(!d.closed||sob>=0)return;
+  var monto=r2(Math.min(-sob,saldoAh()));if(!(monto>0)){toast('La alcancía no tiene saldo para cubrirlo.');return}
+  try{var id=await putAh({date:todayISO(),amount:monto,tipo:'retiro',desc:'Cubrir faltante de '+ymLabel(m),ym:m,src:'cierre',ts:Date.now()});
+    await saveMonth(m,{covId:id});toast('Faltante cubierto con la alcancía')}catch(e){permErr(e)}
+}
+/* sueldo: abre o corta el mes */
+function openSueldo(){openMov(null,{type:'ingreso',cat:'Sueldo',desc:'Sueldo de '+(myName()||NAMES.a)})}
+function myName(){var em=fbUser&&(fbUser.email||'').toLowerCase();if(!em)return '';if(CONF.names&&CONF.names[em])return CONF.names[em];return isOwner()?NAMES.a:(CONF.memberName||'')}
+var sq=null;
+function waitSueldo(){var last=lastKey();if(!last)return null;var L=movs.filter(function(x){return x.type==='ingreso'&&x.cat==='Sueldo'&&!x.per&&x.date>last}).sort(function(a,b){return a.date.localeCompare(b.date)});return L[0]||null}
+function pendList(m){return fijosPend(m).map(function(f){return '<div class="kv"><span>'+esc(f.n)+'</span><b>'+fmt0(f.amount)+'</b></div>'}).join('')}
+async function afterSueldo(date,mid){
+  var last=lastKey();
+  if(!last){await startPeriod(date,null);toast('Primer mes iniciado con este sueldo 🎉');return}
+  if(date<=last){if(mid)await setPer(mid,last);return}
+  sq={date:date,last:last,mid:mid};
+  var p=plan(last),r=reparto(p.sobra),pend=fijosPend(last);
+  openSheet('<h2>¿Este sueldo inicia un mes nuevo?</h2><div class="note" style="margin:0 0 12px">Si es el sueldo que abre el mes siguiente, se cierra el mes <b>'+esc(ymLabel(last))+'</b>,'+(pend.length?'':(r.sobra>0?' Sobrante: '+fmt(r.sobra)+' → alcancía '+fmt(r.ahorro)+' y '+fmt(r.per)+' para cada uno.':''))+' y si es otro sueldo del mismo mes, queda dentro del mes actual.</div>'+
+  (pend.length?'<div class="alert w">🔒<span>No se puede iniciar el mes nuevo hasta saldar los pagos fijos pendientes:</span></div>'+pendList(last)+'<div class="note">El sueldo quedó guardado. Cuando paguen todo, en la pestaña Mes aparecerá el botón para cerrar e iniciar el mes nuevo.</div>':'')+
+  '<div class="srow" style="flex-direction:column">'+(pend.length?'<button class="btn full" data-act="gocierre" data-k="'+last+'">Ir a pagar los pendientes</button>':'<button class="btn full" data-act="sueldoyes">Sí, cerrar el mes y empezar uno nuevo</button>')+'<button class="btn g full" data-act="sueldono">No, es parte del mes actual</button></div>');
+}
+async function setPer(mid,k){var x=movs.find(function(y){return y.id===mid});if(!x)return;var o=Object.assign({},x,{per:k});delete o.id;await putMov(o,mid)}
+async function startPeriod(date,last){
+  if(last&&!mdoc(last).closed)await saveMonth(last,{closed:{at:date}});
+  pendKey=date;await saveMonth(date,{start:date});ym=date;render();
+}
+async function sueldoYes(){if(!sq)return;var q=sq;
+  if(fijosPend(q.last).length){toast('Primero salden los pagos fijos pendientes.');return}sq=null;
+  try{await startPeriod(q.date,q.last);closeSheet();var t=trState(q.last);
+    openSheet('<h2>Mes cerrado y nuevo mes iniciado</h2><div class="note" style="margin:0 0 10px">Para dejar <b>'+esc(ymLabel(q.last))+'</b> en cero:</div>'+(t.pend?kv('1. Pagos fijos pendientes',t.pend):'')+(t.r.sobra>0?kv('🐷 Alcancía (50%)',fmt(t.r.ahorro))+kv('💚 '+NAMES.a+' (25%)',fmt(t.r.per))+kv('💜 '+NAMES.b+' (25%)',fmt(t.r.per)):kv('Sobrante','S/ 0.00'))+'<div class="note">Les quedará un aviso en Inicio hasta que marquen todo.</div><div class="srow"><button class="btn full" data-act="gocierre" data-k="'+q.last+'">Ver el cierre</button><button class="btn g" data-act="close">Luego</button></div>');
+  }catch(e){permErr(e)}}
+/* pagos fijos: crear, editar, pagar */
+var fjForm=null,fpForm=null;
+function openFijo(id){
+  var f=id?(cfg.fijos||[]).find(function(x){return x.id===id}):null;
+  fjForm=f?Object.assign({},f,{amount:String(f.amount),dia:f.dia?String(f.dia):''}):{id:null,n:'',amount:'',cat:'Vivienda',dia:''};
+  if(!CATS.some(function(c){return c.n===fjForm.cat}))fjForm.cat=CATS[0].n;
+  openSheet('<h2>'+(f?'Editar pago fijo':'Nuevo pago fijo')+'</h2><div class="field"><label>Nombre</label><input id="fj-n" value="'+esc(fjForm.n)+'" placeholder="Ej. Alquiler" maxlength="40" autocomplete="off"></div>'+
+  '<div class="two"><div class="field"><label>Monto aproximado (S/)</label><input id="fj-a" inputmode="decimal" value="'+esc(fjForm.amount)+'" placeholder="0" autocomplete="off"></div><div class="field"><label>Día de pago (opcional)</label><input id="fj-d" inputmode="numeric" value="'+esc(fjForm.dia)+'" placeholder="Ej. 5" maxlength="2" autocomplete="off"></div></div>'+
+  '<div class="field"><label>Categoría</label><select id="fj-c">'+CATS.map(function(c){return '<option '+(c.n===fjForm.cat?'selected':'')+'>'+esc(c.n)+'</option>'}).join('')+'</select></div>'+
+  '<div class="srow"><button class="btn full" data-act="fijosave">Guardar</button>'+(f?'<button class="btn d" data-act="fijodel">Eliminar</button>':'<button class="btn g" data-act="close">Cancelar</button>')+'</div>');
+}
+async function saveFijo(){
+  var f=fjForm,n=String(f.n||'').trim(),a=parseFloat(String(f.amount).replace(',','.')),dia=parseInt(f.dia,10);
+  if(!n){toast('Ponle un nombre.');return}if(!(a>0)){toast('Escribe el monto.');return}
+  var o={id:f.id||('f'+Date.now().toString(36)),n:n.slice(0,40),amount:r2(a),cat:f.cat,dia:dia>=1&&dia<=31?dia:null},L=(cfg.fijos||[]).slice(),i=L.findIndex(function(x){return x.id===o.id});
+  if(i>=0)L[i]=o;else L.push(o);var prev=cfg.fijos;cfg.fijos=L;
+  try{await saveCfg();closeSheet();toast('Pago fijo guardado')}catch(e){cfg.fijos=prev;permErr(e)}
+}
+async function delFijo(){var prev=cfg.fijos;cfg.fijos=(cfg.fijos||[]).filter(function(x){return x.id!==fjForm.id});try{await saveCfg();closeSheet();toast('Pago fijo eliminado. Los pagos ya registrados se mantienen.')}catch(e){cfg.fijos=prev;permErr(e)}}
+function openPay(id,m){
+  var f=(cfg.fijos||[]).find(function(x){return x.id===id});if(!f)return;
+  fpForm={id:id,m:m,amount:String(f.amount),date:todayISO(),via:'Interbank'};
+  openSheet('<h2>Pagar '+esc(f.n)+'</h2><input class="amtin" id="fp-a" inputmode="decimal" value="'+esc(fpForm.amount)+'" autocomplete="off"><div class="two"><div class="field"><label>Fecha</label><input type="date" id="fp-d" value="'+fpForm.date+'"></div><div class="field"><label>Medio</label><select id="fp-v">'+VIAS.map(function(v){return '<option>'+v+'</option>'}).join('')+'</select></div></div>'+
+  '<div class="note" style="margin:0 0 10px">Se registra como gasto del mes <b>'+esc(ymLabel(m))+'</b>, aunque lo pagues después del corte.</div><div class="srow"><button class="btn full" data-act="fijopaysave">Registrar pago</button><button class="btn g" data-act="close">Cancelar</button></div>');
+}
+async function savePay(){
+  var q=fpForm,f=(cfg.fijos||[]).find(function(x){return x.id===q.id}),a=parseFloat(String(q.amount).replace(',','.'));if(!f)return;
+  if(!(a>0)){toast('Escribe el monto.');return}
+  try{var o=newObj({date:q.date,desc:f.n,amount:a,type:'egreso',cat:f.cat,via:q.via},'fijo');o.per=q.m;o.fijo=f.id;
+    var mid=await putMov(o);var fp=Object.assign({},mdoc(q.m).fp||{});fp[f.id]=mid;await saveMonth(q.m,{fp:fp});closeSheet();toast(f.n+' pagado ✓')}catch(e){permErr(e)}
+}
+async function undoPay(id,m){var fp=Object.assign({},mdoc(m).fp||{}),mid=fp[id];delete fp[id];try{if(mid)await delMov(mid);await saveMonth(m,{fp:fp});toast('Pago deshecho')}catch(e){permErr(e)}}
+
 var ahForm=null,metaForm=null;
 function openAh(tipo,id){
   var x=id?ahorro.find(function(y){return y.id===id}):null;
@@ -821,9 +830,9 @@ function newObj(f,src){return {date:f.date,desc:(f.desc||'').trim().slice(0,80)|
 function openSheet(html){var l=$('#layer');l.innerHTML='<div class="back" data-act="closebg"><div class="sheet" role="dialog">'+html+'</div></div>'}
 function closeSheet(){$('#layer').innerHTML=''}
 var form=null;
-function openMov(id){
+function openMov(id,preset){
   var m=id?movs.find(function(x){return x.id===id}):null;
-  form=m?{id:m.id,type:m.type,amount:String(m.amount),desc:m.desc||'',cat:m.cat,via:m.via,date:m.date,src:m.src,by:m.by,ts:m.ts}:{id:null,type:'egreso',amount:'',desc:'',cat:'Alimentación',via:'Interbank',date:todayISO(),src:'manual'};
+  form=m?{id:m.id,type:m.type,amount:String(m.amount),desc:m.desc||'',cat:m.cat,via:m.via,date:m.date,src:m.src,by:m.by,ts:m.ts,per:m.per||null,fijo:m.fijo||null}:Object.assign({id:null,type:'egreso',amount:'',desc:'',cat:'Alimentación',via:'Interbank',date:todayISO(),src:'manual'},preset||{});
   drawForm();
 }
 function drawForm(){
@@ -844,8 +853,8 @@ async function saveForm(){
   if(!(amt>0)){toast('Escribe un monto mayor a cero.');return}
   if(!/^\d{4}-\d{2}-\d{2}$/.test(form.date)){toast('Revisa la fecha.');return}
   var o=newObj({date:form.date,desc:form.desc,amount:amt,type:form.type,cat:form.cat,via:form.via},form.src||'manual');
-  if(form.id){o.by=form.by||o.by;o.ts=form.ts||o.ts}
-  try{await putMov(o,form.id);closeSheet();toast('Movimiento guardado')}catch(e){permErr(e)}
+  if(form.id){o.by=form.by||o.by;o.ts=form.ts||o.ts;if(form.per)o.per=form.per;if(form.fijo)o.fijo=form.fijo}
+  try{var nid=await putMov(o,form.id);closeSheet();toast('Movimiento guardado');if(!form.id&&o.type==='ingreso'&&o.cat==='Sueldo')await afterSueldo(o.date,nid)}catch(e){permErr(e)}
 }
 function openLimit(c){
   var ci=catInfo(c,'egreso');
@@ -892,7 +901,7 @@ async function saveCat(){
   var lim=0;if(f.t==='egreso'){var s=String(f.lim||'').trim();if(s){lim=parseFloat(s.replace(',','.'));if(!(lim>=0)){toast('Revisa el límite.');return}lim=Math.round(lim)}}
   var entry={n:n,i:f.i||'🧾',c:f.c||'#94a3b8'},prev=snapCats(),renamed=f.old&&f.old!==n;
   if(f.old){var ix=l.findIndex(function(c){return c.n===f.old});if(ix>=0)l[ix]=entry;else l.push(entry)}
-  else{var o=l.indexOf(fb(f.t));if(o>=0&&LOCKED[l[o].n]&&l[o].n!=='Aporte familiar')l.splice(o,0,entry);else l.push(entry)}
+  else{var o=l.indexOf(fb(f.t));if(o>=0&&LOCKED[l[o].n]&&l[o].n!=='Sueldo')l.splice(o,0,entry);else l.push(entry)}
   if(f.t==='egreso'){if(renamed)delete cfg.limits[f.old];cfg.limits[n]=lim}
   try{await saveCfg()}catch(e){restoreCats(prev);permErr(e);return}
   try{if(renamed)await moveCat(f.t,f.old,n)}catch(e){permErr(e)}
@@ -917,7 +926,7 @@ function openSettings(){
   openSheet('<h2>Ajustes</h2><div class="st '+(db?'':'off')+'">'+(db?'Guardado en la nube y compartido con tu familia':'Modo prueba: los datos no se guardan al cerrar')+'</div>'+
   '<div class="sec">Datos</div><div class="srow" style="flex-direction:column"><button class="btn g" data-act="demo"'+(canDemo()?'':' hidden')+'>Cargar datos de ejemplo</button>'+(n?'<button class="btn d" data-act="undemo">Borrar los '+n+' datos de ejemplo</button>':'')+'<button class="btn g" data-act="csv">Copiar movimientos (CSV)</button><button class="btn g" data-act="splash">Ver animación de inicio</button></div>'+
   '<div class="sec">Categorías</div><div class="srow"><button class="btn g full" data-act="cats">Editar o agregar categorías</button></div>'+
-  '<div class="sec">Acuerdo familiar</div><div class="note">1) Cada uno aporta lo mismo: el sueldo neto de quien gana menos ese mes.<br>2) Del fondo se pagan todos los gastos de la familia.<br>3) Lo que sobra: 50% a la alcancía de ahorro y 25% para cada uno.<br>4) El mes empieza al registrar los sueldos; el siguiente sueldo cierra el mes y abre otro.</div>'+
+  '<div class="sec">Acuerdo familiar</div><div class="note">1) El mes empieza con el primer sueldo registrado y se cierra con el sueldo que abre el siguiente.<br>2) Cuentan <b>todos</b> los ingresos del mes; de ahí salen todos los gastos.<br>3) No se puede iniciar un mes nuevo sin saldar los pagos fijos.<br>4) Lo que sobra: 50% a la alcancía y 25% para cada uno, recién cuando todo está saldado.</div>'+
   famHTML()+(fbUser?'<div class="sec">Cuenta</div><div class="note" style="margin:0 0 8px">Sesión iniciada como <b>'+esc(fbUser.email||'')+'</b></div><div class="srow"><button class="btn g full" onclick="appLogout()">Cerrar sesión</button></div>':'')+
   '<div class="sec">Próximamente</div><div class="note">📧 Lectura automática de los correos de aviso de Interbank<br>🧮 Cuadre mensual con el estado de cuenta<br>📲 Atajo de Siri: “Oye Siri, Minerva”</div>'+
   '<div class="srow" style="margin-top:14px"><button class="btn full" data-act="close">Listo</button></div>');
@@ -972,7 +981,7 @@ function drawChat(noScroll){
 function monthContext(){
   var L=inMonth(ym),by=byCat(L),lines=Object.keys(by).map(function(c){return '- '+c+': gastado '+by[c].toFixed(2)+' de límite '+(cfg.limits[c]||0)}).join('\n');
   var rec=sorted(L).slice(0,12).map(function(m){return m.date+' '+m.type+' '+m.amount+' '+m.cat+' '+(m.desc||'')}).join('\n');
-  var pl=plan(ym),fi=pl.ok?' Fondo familiar del mes: aporte de cada uno '+pl.aporte+', fondo '+pl.fondo+', disponible '+r2(pl.fondo-famExp(ym)).toFixed(2)+'. Alcancía de ahorro: '+saldoAh().toFixed(2)+'.':' Los sueldos del mes aún no están definidos.';
+  var pl=plan(ym),fi=pl.ok?' Mes familiar: ingresos totales '+pl.ing.toFixed(2)+' (sueldos '+pl.sal.toFixed(2)+'), gastos '+pl.egr.toFixed(2)+', disponible '+pl.sobra.toFixed(2)+'. Pagos fijos pendientes: '+(fijosPend(ym).map(function(f){return f.n}).join(', ')||'ninguno')+'. Alcancía de ahorro: '+saldoAh().toFixed(2)+'.':' Los sueldos del mes aún no están definidos.';
   return 'Datos del periodo mostrado ('+ymLabel(ym)+'): ingresos '+sum(L,'ingreso').toFixed(2)+', egresos '+sum(L,'egreso').toFixed(2)+'.\nPor categoría:\n'+(lines||'(sin gastos)')+'\nÚltimos movimientos:\n'+(rec||'(ninguno)')+'\n'+fi;
 }
 function rules(){
@@ -980,7 +989,7 @@ function rules(){
   return 'Eres Minerva, la asistente de finanzas de una familia peruana (moneda: soles, S/). Hoy es '+todayISO()+' ('+dias[t.getDay()]+'). Conviertes lo que dice el usuario en movimientos para registrar, o respondes preguntas sobre sus finanzas usando solo los datos dados.\n'+
   'Categorías de egreso: '+CATS.map(function(c){return c.n}).join(', ')+'. Categorías de ingreso: '+ICATS.map(function(c){return c.n}).join(', ')+'. Medios: Interbank, Efectivo, Yape/Plin.\n'+
   'Responde SOLO con un JSON: {"accion":"registrar"|"preguntar"|"responder","mensaje":"texto","movimientos":[{"tipo":"egreso"|"ingreso","monto":número,"categoria":"...","descripcion":"2 a 4 palabras","medio":"...","fecha":"AAAA-MM-DD"}]}\n'+
-  'Reglas: 1) Si menciona gastos o ingresos con monto, accion "registrar" con uno o varios movimientos y un mensaje breve que los resuma. 2) Si falta el monto, accion "preguntar" y pregunta solo eso. 3) Medio por defecto "Interbank"; "Efectivo" si lo dice. "me yapearon", "me pagaron", "cobré" son ingresos. 4) Calcula fechas relativas (ayer, el lunes) con la fecha de hoy; si no dice fecha, hoy. 5) Si es una pregunta sobre sus finanzas, accion "responder", usa solo los datos dados, 1 o 2 frases, movimientos []. 6) Saludos u otros temas: accion "responder", breve, movimientos []. 7) Nunca pidas claves, números de cuenta ni de tarjeta. 8) Español peruano natural, frases cortas aptas para leer en voz alta.\n\n'+monthContext();
+  'Reglas: 1) Si menciona gastos o ingresos con monto, accion "registrar" con uno o varios movimientos y un mensaje breve que los resuma. 2) Si falta el monto, accion "preguntar" y pregunta solo eso. 3) Medio por defecto "Interbank"; "Efectivo" si lo dice. "me yapearon", "me pagaron", "cobré" son ingresos. Si es un sueldo, quincena o pago de planilla, categoría "Sueldo". 4) Calcula fechas relativas (ayer, el lunes) con la fecha de hoy; si no dice fecha, hoy. 5) Si es una pregunta sobre sus finanzas, accion "responder", usa solo los datos dados, 1 o 2 frases, movimientos []. 6) Saludos u otros temas: accion "responder", breve, movimientos []. 7) Nunca pidas claves, números de cuenta ni de tarjeta. 8) Español peruano natural, frases cortas aptas para leer en voz alta.\n\n'+monthContext();
 }
 function normalize(r){
   if(!r||typeof r!=='object')return {accion:'responder',mensaje:'No te entendí bien. ¿Me lo repites?',movimientos:[]};
@@ -999,7 +1008,7 @@ function localParse(t){
   var s=t.toLowerCase(),n=s.match(/(\d+(?:[.,]\d{1,2})?)/);
   if(/\?|cu[aá]nto|cu[aá]l|resumen/.test(s)&&!n)return {accion:'responder',mensaje:'En modo básico no puedo responder consultas, pero sí registrar movimientos. Prueba: “gasté 30 en taxi”.',movimientos:[]};
   if(!n)return {accion:'preguntar',mensaje:'¿Cuál fue el monto?',movimientos:[]};
-  var inc=/(me pagaron|me yape|me plin|me deposit|me transfir|recib[ií]|cobr[eé]|ingreso|sueldo|me abonaron)/.test(s),cat=inc?(/aporte/.test(s)?'Aporte familiar':'Otros ingresos'):'Otros';
+  var inc=/(me pagaron|me yape|me plin|me deposit|me transfir|recib[ií]|cobr[eé]|ingreso|sueldo|me abonaron)/.test(s),cat=inc?(/sueldo|quincena|planilla/.test(s)?'Sueldo':'Otros ingresos'):'Otros';
   var M=[['Alimentación',/(mercado|super|comida|almuerzo|cena|pan|pollo|restaurante)/],['Servicios',/(luz|agua|internet|cable|tel[eé]fono|celular|gas|recibo)/],['Transporte',/(taxi|gasolina|combustible|pasaje|bus|uber|peaje)/],['Educación',/(colegio|pensi[oó]n|universidad|cuaderno|curso)/],['Salud',/(farmacia|doctor|m[eé]dico|cl[ií]nica|medicina)/],['Vivienda',/(alquiler|renta|mantenimiento)/],['Deudas',/(pr[eé]stamo|cuota|deuda)/],['Ocio',/(cine|paseo|salida|helado|fiesta|regalo)/]];
   if(!inc)for(var i=0;i<M.length;i++)if(M[i][1].test(s)){cat=M[i][0];break}
   var f=new Date();if(/anteayer/.test(s))f.setDate(f.getDate()-2);else if(/ayer/.test(s))f.setDate(f.getDate()-1);
@@ -1050,7 +1059,8 @@ async function confirmDraft(mi){
   var last=null,ids=[];
   try{
     for(var i=0;i<m.draft.items.length;i++){var it=m.draft.items[i];
-      ids.push(await putMov(newObj({date:it.fecha,desc:it.descripcion,amount:it.monto,type:it.tipo,cat:it.categoria,via:it.medio},'minerva')));last=it}
+      ids.push(await putMov(newObj({date:it.fecha,desc:it.descripcion,amount:it.monto,type:it.tipo,cat:it.categoria,via:it.medio},'minerva')));last=it;
+      if(it.tipo==='ingreso'&&it.categoria==='Sueldo')await afterSueldo(it.fecha,ids[ids.length-1])}
     m.draft.state='done';
     var txt='Listo, registrado.';
     if(last&&last.tipo==='egreso'){
@@ -1095,12 +1105,7 @@ document.addEventListener('click',function(e){
   else if(a==='settings')openSettings();
   else if(a==='fsave')saveForm();
   else if(a==='fdel'){delMov(form.id).then(function(){closeSheet();toast('Movimiento eliminado')}).catch(permErr)}
-  else if(a==='dep')regAporte(t.dataset.k);
-  else if(a==='undep')quitarAporte(t.dataset.k);
-  else if(a==='tick'){var dd=mdoc(ym),kk=t.dataset.k,pt={};pt[kk]=!dd[kk];saveMonth(ym,pt).catch(permErr)}
-  else if(a==='closeask')askCierre();
-  else if(a==='closeok')doCierre();
-  else if(a==='reopen')reabrir();
+  else if(a==='tick')tickT(t.dataset.k);
   else if(a==='cover')cubrir();
   else if(a==='ahdep')openAh('deposito');
   else if(a==='ahret')openAh('retiro');
@@ -1111,8 +1116,20 @@ document.addEventListener('click',function(e){
   else if(a==='metadel'){delMeta(metaForm.id).then(function(){closeSheet();toast('Meta eliminada')}).catch(permErr)}
   else if(a==='projm'){projM=+t.dataset.v;renderAhorro()}
   else if(a==='projreset'){projAmt=null;renderAhorro()}
-  else if(a==='sueldos')openSueldos();
-  else if(a==='sfsave')saveSueldos();
+  else if(a==='sueldo')openSueldo();
+  else if(a==='sueldoyes')sueldoYes();
+  else if(a==='sueldono'){var q0=sq;sq=null;closeSheet();if(q0&&q0.mid)setPer(q0.mid,q0.last).catch(permErr);toast('Sueldo agregado al mes actual')}
+  else if(a==='cutnow'){var w=waitSueldo();if(w){sq={date:w.date,last:lastKey(),mid:w.id};sueldoYes()}}
+  else if(a==='gocierre'){closeSheet();ym=t.dataset.k;setTab('mes')}
+  else if(a==='ahfix')ahFix();
+  else if(a==='fijonew')openFijo(null);
+  else if(a==='fijoedit')openFijo(t.dataset.k);
+  else if(a==='fijosave')saveFijo();
+  else if(a==='fijodel')delFijo();
+  else if(a==='fijopay')openPay(t.dataset.k,t.dataset.m);
+  else if(a==='fijopaysave')savePay();
+  else if(a==='fijoundo')undoPay(t.dataset.k,t.dataset.m);
+
   else if(a==='demo'){if(canDemo())seedDemo()}
   else if(a==='undemo')unDemo();
   else if(a==='csv')copyCsv();
@@ -1135,7 +1152,8 @@ document.addEventListener('input',function(e){
   if(id==='f-amt')form.amount=e.target.value;else if(id==='f-desc')form.desc=e.target.value;else if(id==='f-date')form.date=e.target.value;
   else if(id==='q'){query=e.target.value.trim();renderMovs()}
   else if(id==='dayf')setDay(e.target.value);
-  else if(id==='sf-a')sf.a=e.target.value;else if(id==='sf-b')sf.b=e.target.value;else if(id==='sf-date')sf.date=e.target.value;
+  else if(id==='fj-n')fjForm.n=e.target.value;else if(id==='fj-a')fjForm.amount=e.target.value;else if(id==='fj-d')fjForm.dia=e.target.value;
+  else if(id==='fp-a')fpForm.amount=e.target.value;else if(id==='fp-d')fpForm.date=e.target.value;
   else if(id==='ah-amt')ahForm.amount=e.target.value;else if(id==='ah-desc')ahForm.desc=e.target.value;
   else if(id==='mt-name')metaForm.name=e.target.value;else if(id==='mt-target')metaForm.target=e.target.value;
   else if(id==='cat-n')catForm.n=e.target.value;else if(id==='cat-lim')catForm.lim=e.target.value;
@@ -1146,6 +1164,7 @@ $('#dayx').addEventListener('click',function(){var d=dayF;setDay('');if(d){var k
 document.addEventListener('change',function(e){
   var id=e.target.id;
   if(id==='dayf'){setDay(e.target.value);return}
+  if(id==='fj-c'){fjForm.cat=e.target.value;return}if(id==='fp-v'){fpForm.via=e.target.value;return}if(id==='fp-d'){fpForm.date=e.target.value;return}
   if(e.target.dataset&&e.target.dataset.sal){var v=parseFloat(String(e.target.value).replace(',','.'));var pt2={};pt2[e.target.dataset.sal==='a'?'salA':'salB']=v>0?Math.round(v*100)/100:null;saveMonth(ym,pt2).catch(permErr);return}
   if(id==='proj-amt'){var pv=parseFloat(String(e.target.value).replace(',','.'));projAmt=pv>=0?r2(pv):null;e.target.blur();renderAhorro();return}
   if(id==='f-cat'){if(e.target.value==='__new')openCat(form.type,null,'mov');else form.cat=e.target.value}else if(id==='f-via')form.via=e.target.value;
@@ -1322,8 +1341,9 @@ function bootDone(){loaded=true;status();render()}
   db.collection('metas').onSnapshot(function(s){metas=s.docs.map(function(d){return Object.assign({},d.data(),{id:d.id})}).filter(function(x){return x.name&&x.target>0});render()},function(){});
   db.doc('config/main').onSnapshot(function(s){if(s.exists){var d=s.data();if(d&&d.limits)cfg.limits=Object.assign({},DEF_LIM,d.limits);
     var ok=function(c){return c&&typeof c.n==='string'&&c.n};
+    cfg.fijos=Array.isArray(d&&d.fijos)?d.fijos.filter(function(f){return f&&f.id&&f.n}):[];
     if(d&&Array.isArray(d.cats)&&d.cats.filter(ok).length)CATS=d.cats.filter(ok);
-    if(d&&Array.isArray(d.icats)&&d.icats.filter(ok).length){ICATS=d.icats.filter(ok);if(!ICATS.some(function(c){return c.n==='Aporte familiar'}))ICATS.unshift(Object.assign({},DEF_ICATS[0]))}
+    if(d&&Array.isArray(d.icats)&&d.icats.filter(ok).length){ICATS=d.icats.filter(ok);if(!ICATS.some(function(c){return c.n==='Sueldo'}))ICATS.unshift(Object.assign({},DEF_ICATS[0]))}
     render()}},function(){});
 })();
 </script>
